@@ -164,6 +164,8 @@ def rules(world: Path, doors: Doors) -> str:
         '(subpath "/System/Volumes/Preboot/Cryptexes") (subpath "/usr/share/zoneinfo") (subpath "/private/var/db/timezone") '
         '(literal "/dev/null") (literal "/dev/random") (literal "/dev/urandom"))',
         '(allow file-write* (literal "/dev/null"))',
+        # An older Python looks at the file its errors go to as it starts, and writes none when it may not. It never opens it.
+        f"(allow file-read-metadata (literal {say(world.resolve().parent / 'errors.txt')}))",
         f"(allow file-read* {' '.join(f'(subpath {say(path)})' for path in _python())})",
         # What is installed beside the packages a world is made with stays shut, also where it lies in Python's own library.
         f"(deny file-read* {' '.join(f'(subpath {say(path)})' for path in _installed())})",

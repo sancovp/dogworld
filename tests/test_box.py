@@ -182,6 +182,12 @@ def test_a_world_that_hangs_floods_or_talks_nonsense_is_stopped():
     assert "stopped" in run("raise SystemExit")
 
 
+def test_a_world_has_somewhere_to_say_what_went_wrong():
+    # An older Python looks at what it is to write errors to as it starts, and writes none where it may not look.
+    assert run("import os, sys; print('so' if os.fstat(2) and sys.stderr else '', file=sys.stderr); "
+               "print('{\"done\": false, \"why\": \"said\"}', flush=True)")["why"] == "said"
+
+
 def test_where_this_machine_keeps_things_is_told_to_no_llm():
     home = str(pathlib.Path.home())
     said = run(f"import json; input(); print(json.dumps({{'ask': 'at {home}/x'}}), flush=True); "

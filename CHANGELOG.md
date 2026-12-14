@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-14
+
+On the Python 3.10 that python.org offers, a world could write no errors, so `errors.txt` stayed empty whatever went wrong. It writes
+them now.
+
 ## 0.3.0 — 2026-12-14
 
 Dogworld is made anew. You say who lives in a world and spawn it, and the rest comes to be. (0.2.0 was never released.)

@@ -10,4 +10,4 @@ from .box import BoxError, Doors
 from .spawning import spawn
 
 __all__ = ["BoxError", "Doors", "spawn"]
-__version__ = "0.3.0"
+__version__ = "0.3.1"
