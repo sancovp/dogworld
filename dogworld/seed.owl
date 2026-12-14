@@ -1,0 +1,2448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#" xml:base="urn:dogworld:world" ontologyIRI="urn:dogworld:world">
+  <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+  <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+  <Prefix name="t" IRI="urn:owl22python:templated#"/>
+  <Declaration>
+    <Class IRI="#Thing"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="#name"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#Event"/>
+  </Declaration>
+  <Declaration>
+    <DataProperty IRI="#turn"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#TemplatedAgent"/>
+  </Declaration>
+  <Declaration>
+    <Class IRI="#World"/>
+  </Declaration>
+  <ClassAssertion>
+    <Class IRI="#World"/>
+    <NamedIndividual IRI="#world"/>
+  </ClassAssertion>
+  <DataPropertyAssertion>
+    <DataProperty IRI="#name"/>
+    <NamedIndividual IRI="#world"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">world</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:TemplatedClass"/>
+    <NamedIndividual IRI="#Thing"/>
+  </ClassAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:class_description"/>
+    <NamedIndividual IRI="#Thing"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Anything that exists in the world.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:base_classes"/>
+    <NamedIndividual IRI="#Thing"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["TemplatedObject"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:imports"/>
+    <NamedIndividual IRI="#Thing"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["from pydantic import Field", "from owl22python import TemplatedObject"]</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#Thing.name"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#Thing"/>
+    <NamedIndividual IRI="#Thing.name"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#Thing.name"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">0</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#Thing.name"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">name</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#Thing.name"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#Thing.name"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What it is called by; the name of its individual</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#Thing.name"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">""</Literal>
+  </DataPropertyAssertion>
+  <SubClassOf>
+    <Class IRI="#Thing"/>
+    <DataExactCardinality cardinality="1">
+      <DataProperty IRI="#name"/>
+      <Datatype abbreviatedIRI="xsd:string"/>
+    </DataExactCardinality>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#Thing.about"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#Thing"/>
+    <NamedIndividual IRI="#Thing.about"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#Thing.about"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#Thing.about"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">about</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#Thing.about"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#Thing.about"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What it is, in plain words</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#Thing.about"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">""</Literal>
+  </DataPropertyAssertion>
+  <Declaration>
+    <DataProperty IRI="#about"/>
+  </Declaration>
+  <SubClassOf>
+    <Class IRI="#Thing"/>
+    <DataExactCardinality cardinality="1">
+      <DataProperty IRI="#about"/>
+      <Datatype abbreviatedIRI="xsd:string"/>
+    </DataExactCardinality>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#Thing.shown"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#Thing"/>
+    <NamedIndividual IRI="#Thing.shown"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#Thing.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#Thing.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">shown</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#Thing.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "world"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#Thing.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#Thing.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What anyone who looks at it sees: its kind, its name and everything it holds.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#Thing.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">held = {field: value for field, value in self.model_dump().items()
+        if field != "name" and value not in ("", None, [], {})}
+return f"{self.name} ({type(self).__name__}) " + ", ".join(f"{field}={value!r}" for field, value in held.items())</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#Thing.pass_time"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#Thing"/>
+    <NamedIndividual IRI="#Thing.pass_time"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#Thing.pass_time"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#Thing.pass_time"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">pass_time</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#Thing.pass_time"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "world"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#Thing.pass_time"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#Thing.pass_time"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What it does by itself as a turn passes, told in plain words; nothing when it does nothing.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#Thing.pass_time"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">return ""</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:TemplatedClass"/>
+    <NamedIndividual IRI="#Event"/>
+  </ClassAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:class_description"/>
+    <NamedIndividual IRI="#Event"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Something that happens. What it does to the world is its `happen`.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:base_classes"/>
+    <NamedIndividual IRI="#Event"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["Thing"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:imports"/>
+    <NamedIndividual IRI="#Event"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["from pydantic import Field"]</Literal>
+  </DataPropertyAssertion>
+  <SubClassOf>
+    <Class IRI="#Event"/>
+    <Class IRI="#Thing"/>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#Event.by"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#Event"/>
+    <NamedIndividual IRI="#Event.by"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#Event.by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">0</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#Event.by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">by</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#Event.by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#Event.by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">The name of who or what did it</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#Event.by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">""</Literal>
+  </DataPropertyAssertion>
+  <Declaration>
+    <DataProperty IRI="#by"/>
+  </Declaration>
+  <SubClassOf>
+    <Class IRI="#Event"/>
+    <DataExactCardinality cardinality="1">
+      <DataProperty IRI="#by"/>
+      <Datatype abbreviatedIRI="xsd:string"/>
+    </DataExactCardinality>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#Event.said"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#Event"/>
+    <NamedIndividual IRI="#Event.said"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#Event.said"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#Event.said"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">said</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#Event.said"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#Event.said"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What was done, in the words of who did it</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#Event.said"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">""</Literal>
+  </DataPropertyAssertion>
+  <Declaration>
+    <DataProperty IRI="#said"/>
+  </Declaration>
+  <SubClassOf>
+    <Class IRI="#Event"/>
+    <DataExactCardinality cardinality="1">
+      <DataProperty IRI="#said"/>
+      <Datatype abbreviatedIRI="xsd:string"/>
+    </DataExactCardinality>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#Event.turn"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#Event"/>
+    <NamedIndividual IRI="#Event.turn"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#Event.turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#Event.turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">turn</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#Event.turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">int</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#Event.turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">When it happened</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#Event.turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">0</Literal>
+  </DataPropertyAssertion>
+  <SubClassOf>
+    <Class IRI="#Event"/>
+    <DataExactCardinality cardinality="1">
+      <DataProperty IRI="#turn"/>
+      <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataExactCardinality>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#Event.told"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#Event"/>
+    <NamedIndividual IRI="#Event.told"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#Event.told"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#Event.told"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">told</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#Event.told"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#Event.told"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What came of it</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#Event.told"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">""</Literal>
+  </DataPropertyAssertion>
+  <Declaration>
+    <DataProperty IRI="#told"/>
+  </Declaration>
+  <SubClassOf>
+    <Class IRI="#Event"/>
+    <DataExactCardinality cardinality="1">
+      <DataProperty IRI="#told"/>
+      <Datatype abbreviatedIRI="xsd:string"/>
+    </DataExactCardinality>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#Event.happen"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#Event"/>
+    <NamedIndividual IRI="#Event.happen"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#Event.happen"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">4</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#Event.happen"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">happen</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#Event.happen"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "world"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#Event.happen"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#Event.happen"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Change the world as this event changes it, and tell what came of it in plain words.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#Event.happen"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">return self.said</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#Event.noticed_by"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#Event"/>
+    <NamedIndividual IRI="#Event.noticed_by"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#Event.noticed_by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">5</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#Event.noticed_by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">noticed_by</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#Event.noticed_by"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "agent", "world"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#Event.noticed_by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#Event.noticed_by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What one agent perceives of it; nothing when that agent cannot perceive it.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#Event.noticed_by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">return self.told</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:TemplatedClass"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+  </ClassAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:class_description"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Someone who lives in the world. Everything it does it decides by asking an LLM as who it is.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:base_classes"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["Thing"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:imports"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["from pydantic import Field", "from typing import List"]</Literal>
+  </DataPropertyAssertion>
+  <SubClassOf>
+    <Class IRI="#TemplatedAgent"/>
+    <Class IRI="#Thing"/>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#TemplatedAgent.who"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <NamedIndividual IRI="#TemplatedAgent.who"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#TemplatedAgent.who"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">0</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#TemplatedAgent.who"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">who</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#TemplatedAgent.who"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#TemplatedAgent.who"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Who it is, as it was told when it was spawned</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#TemplatedAgent.who"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">""</Literal>
+  </DataPropertyAssertion>
+  <Declaration>
+    <DataProperty IRI="#who"/>
+  </Declaration>
+  <SubClassOf>
+    <Class IRI="#TemplatedAgent"/>
+    <DataExactCardinality cardinality="1">
+      <DataProperty IRI="#who"/>
+      <Datatype abbreviatedIRI="xsd:string"/>
+    </DataExactCardinality>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#TemplatedAgent.memory"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <NamedIndividual IRI="#TemplatedAgent.memory"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#TemplatedAgent.memory"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#TemplatedAgent.memory"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">memory</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#TemplatedAgent.memory"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">List[str]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#TemplatedAgent.memory"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What it has lived, oldest first</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:options"/>
+    <NamedIndividual IRI="#TemplatedAgent.memory"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">{"default_factory": "list"}</Literal>
+  </DataPropertyAssertion>
+  <Declaration>
+    <DataProperty IRI="#memory"/>
+  </Declaration>
+  <SubClassOf>
+    <Class IRI="#TemplatedAgent"/>
+    <DataAllValuesFrom>
+      <DataProperty IRI="#memory"/>
+      <Datatype abbreviatedIRI="xsd:string"/>
+    </DataAllValuesFrom>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#TemplatedAgent.wisdom"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <NamedIndividual IRI="#TemplatedAgent.wisdom"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#TemplatedAgent.wisdom"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#TemplatedAgent.wisdom"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">wisdom</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#TemplatedAgent.wisdom"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">int</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#TemplatedAgent.wisdom"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">How well its beliefs have held; one less for each that was false</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#TemplatedAgent.wisdom"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">10</Literal>
+  </DataPropertyAssertion>
+  <Declaration>
+    <DataProperty IRI="#wisdom"/>
+  </Declaration>
+  <SubClassOf>
+    <Class IRI="#TemplatedAgent"/>
+    <DataExactCardinality cardinality="1">
+      <DataProperty IRI="#wisdom"/>
+      <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataExactCardinality>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#TemplatedAgent.shown"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <NamedIndividual IRI="#TemplatedAgent.shown"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#TemplatedAgent.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#TemplatedAgent.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">shown</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#TemplatedAgent.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "world"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#TemplatedAgent.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#TemplatedAgent.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What others see of it; who it is inside, what it remembers and its wisdom are its own.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#TemplatedAgent.shown"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">held = {field: value for field, value in self.model_dump().items()
+        if field not in ("name", "who", "memory", "wisdom") and value not in ("", None, [], {})}
+return f"{self.name} ({type(self).__name__}) " + ", ".join(f"{field}={value!r}" for field, value in held.items())</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#TemplatedAgent.remember"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <NamedIndividual IRI="#TemplatedAgent.remember"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#TemplatedAgent.remember"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">4</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#TemplatedAgent.remember"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">remember</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#TemplatedAgent.remember"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "what: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#TemplatedAgent.remember"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">None</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#TemplatedAgent.remember"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Keep something it lived.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#TemplatedAgent.remember"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">self.memory.append(what)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#TemplatedAgent.perceives"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <NamedIndividual IRI="#TemplatedAgent.perceives"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#TemplatedAgent.perceives"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">5</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#TemplatedAgent.perceives"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">perceives</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#TemplatedAgent.perceives"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "world"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#TemplatedAgent.perceives"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#TemplatedAgent.perceives"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What is around it now.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#TemplatedAgent.perceives"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">return "\n".join(f"- {thing.shown(world)}" for thing in world.things() if thing.name != self.name)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#TemplatedAgent.feels"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <NamedIndividual IRI="#TemplatedAgent.feels"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#TemplatedAgent.feels"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">6</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#TemplatedAgent.feels"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">feels</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#TemplatedAgent.feels"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "world"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#TemplatedAgent.feels"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#TemplatedAgent.feels"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">How it is itself now.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#TemplatedAgent.feels"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">held = {field: value for field, value in self.model_dump().items()
+        if field not in ("name", "who", "memory", "about") and value not in ("", None, [], {})}
+return ", ".join(f"{field}={value!r}" for field, value in held.items())</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#TemplatedAgent.ages"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <NamedIndividual IRI="#TemplatedAgent.ages"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#TemplatedAgent.ages"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">7</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#TemplatedAgent.ages"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">ages</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#TemplatedAgent.ages"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "world"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#TemplatedAgent.ages"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">None</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#TemplatedAgent.ages"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">How its body changes as a turn passes: fields that grow or fade. It decides and tells nothing.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#TemplatedAgent.ages"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">pass</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#TemplatedAgent.answers"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <NamedIndividual IRI="#TemplatedAgent.answers"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#TemplatedAgent.answers"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">8</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#TemplatedAgent.answers"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">answers</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#TemplatedAgent.answers"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "world", "question: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#TemplatedAgent.answers"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#TemplatedAgent.answers"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What it says or decides when something is put to it, as who it is, in its own plain words.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#TemplatedAgent.answers"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">lived = "\n".join(f"- {line}" for line in self.memory[-30:]) or "- nothing yet"
+return world.ask(f"""You are {self.name}. {self.who}
+
+How you are now: {self.feels(world)}
+
+What you have lived, oldest first:
+{lived}
+
+What is around you:
+{self.perceives(world) or '- nothing you can make out'}
+
+This is put to you now: {question}
+Answer as who you are, speaking as "I", with one short sentence and nothing else.""").strip()</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#TemplatedAgent.act"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#TemplatedAgent"/>
+    <NamedIndividual IRI="#TemplatedAgent.act"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#TemplatedAgent.act"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">9</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#TemplatedAgent.act"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">act</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#TemplatedAgent.act"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "world"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#TemplatedAgent.act"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#TemplatedAgent.act"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What it does now, in its own plain words.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#TemplatedAgent.act"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">lived = "\n".join(f"- {line}" for line in self.memory[-30:]) or "- nothing yet"
+return world.ask(f"""You are {self.name}. {self.who}
+
+How you are now: {self.feels(world)}
+
+What you have lived, oldest first:
+{lived}
+
+What is around you:
+{self.perceives(world) or '- nothing you can make out'}
+
+It is turn {world.turn}. What do you do now? Do one thing: move, speak, make, take, look, rest, anything you could do
+as who you are. What you do may need something nobody has mentioned yet; if it would naturally be there, just do it.
+Do not do again what you have just done. Speak your own words aloud if you speak. Answer with one or two plain
+sentences, as someone watching would tell it, beginning with "{self.name}" and what {self.name} does, never with "I", which
+is only for words you speak aloud in quotation marks. Say only what you do, not what comes of it.""").strip()</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:TemplatedClass"/>
+    <NamedIndividual IRI="#World"/>
+  </ClassAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:class_description"/>
+    <NamedIndividual IRI="#World"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">The world: its ontology is everything there is, and everything that is done in it goes through `happens`.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:base_classes"/>
+    <NamedIndividual IRI="#World"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["Thing"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:imports"/>
+    <NamedIndividual IRI="#World"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["from pydantic import Field", "from typing import List", "from typing import Any, Dict", "import ast", "import re", "import traceback", "from pydantic import PrivateAttr", "from owl22python import Ontology, add_object, build_classes, class_names, read_class, read_object"]</Literal>
+  </DataPropertyAssertion>
+  <SubClassOf>
+    <Class IRI="#World"/>
+    <Class IRI="#Thing"/>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#World.turn"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.turn"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">0</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">turn</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#World.turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">int</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">How many turns have passed</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">0</Literal>
+  </DataPropertyAssertion>
+  <SubClassOf>
+    <Class IRI="#World"/>
+    <DataExactCardinality cardinality="1">
+      <DataProperty IRI="#turn"/>
+      <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataExactCardinality>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#World.tries"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.tries"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.tries"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.tries"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">tries</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#World.tries"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">int</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.tries"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">How often the OWL an event requires may be written again when it fails</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.tries"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">5</Literal>
+  </DataPropertyAssertion>
+  <Declaration>
+    <DataProperty IRI="#tries"/>
+  </Declaration>
+  <SubClassOf>
+    <Class IRI="#World"/>
+    <DataExactCardinality cardinality="1">
+      <DataProperty IRI="#tries"/>
+      <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataExactCardinality>
+  </SubClassOf>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#World._ontology"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World._ontology"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World._ontology"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World._ontology"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">_ontology</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#World._ontology"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Any</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World._ontology"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">PrivateAttr(default=None)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#World._hands"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World._hands"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World._hands"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World._hands"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">_hands</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#World._hands"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Any</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World._hands"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">PrivateAttr(default=None)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#World._classes"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World._classes"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World._classes"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">4</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World._classes"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">_classes</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#World._classes"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Dict[str, Any]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World._classes"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">PrivateAttr(default_factory=dict)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:FieldPiece"/>
+    <NamedIndividual IRI="#World._held"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World._held"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World._held"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">5</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World._held"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">_held</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:type"/>
+    <NamedIndividual IRI="#World._held"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Dict[str, Any]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World._held"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">PrivateAttr(default_factory=dict)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.ask"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.ask"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.ask"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">6</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.ask"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">ask</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.ask"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "question: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.ask"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.ask"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Ask the LLM anything, and get its answer as text.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.ask"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">return self._hands.ask(question)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.fetch"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.fetch"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.fetch"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">7</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.fetch"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">fetch</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.fetch"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "address: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.fetch"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.fetch"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">The text of a web page, when this world was given a door to that website.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.fetch"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">return self._hands.fetch(address)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.the"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.the"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.the"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">8</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.the"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">the</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.the"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "name: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.the"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Any</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.the"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">The thing of that name, which must be there; what you change on it is changed in the world.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.the"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">if name not in self._held:
+    raise LookupError(f"there is no {name!r} in the world; there are: {', '.join(self._held) or 'no things yet'}")
+return self._held[name]</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.things"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.things"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.things"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">9</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.things"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">things</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.things"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "kind: str = \"Thing\""]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.things"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">List[Any]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.things"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Every thing of a kind, agents among them; past events and the world itself are left out.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.things"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">return [thing for thing in self._held.values() if isinstance(thing, self._classes[kind])]</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.events"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.events"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.events"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">10</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.events"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">events</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.events"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "kind: str = \"Event\"", "last: int = 1"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.events"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">List[Any]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.events"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What has happened of a kind in this turn and the `last` turns before it, oldest first.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.events"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">past = [self.read(name) for name in self.individuals() if self.is_event(name)]
+return [event for event in past if isinstance(event, self._classes[kind])
+        and event.told and event.turn &gt;= self.turn - last]</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.make"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.make"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.make"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">11</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.make"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">make</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.make"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "kind: str", "name: str", "/", "**holds: Any"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.make"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Any</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.make"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Make a new thing of a kind that exists, and give it back.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.make"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">if not re.fullmatch(r"[A-Za-z_]\w*", name) or name in self._classes or name in self._held:
+    raise ValueError(f"{name!r} cannot name a new thing: it must be one word and not be taken")
+self._held[name] = self._classes[kind](name=name, **holds)
+return self._held[name]</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.end"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.end"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.end"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">12</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.end"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">end</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.end"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "name: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.end"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">None</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.end"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Make a thing be no more.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.end"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">self._held.pop(name)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.refuse"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.refuse"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.refuse"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">13</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.refuse"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">refuse</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.refuse"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "thought: str", "fact: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.refuse"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">None</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.refuse"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Stop an event that rests on something false: what was thought, and how it really is.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.refuse"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">raise self._hands.Refused(f"You thought {thought}. In fact, {fact}.")</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.wake"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.wake"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.wake"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">14</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.wake"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">wake</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.wake"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "ontology: Any", "hands: Any"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.wake"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Any</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.wake"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Become what an ontology states: build every class, then every thing there is now.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.wake"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">self._ontology, self._hands = ontology, hands
+self._classes = build_classes(ontology)
+stated = dict.fromkeys(ontology.short(axiom.parts[1].name) for axiom in ontology.axioms("ClassAssertion"))
+for name in stated:
+    kinds = [self._classes[found] for found in ontology.classes_of(name) if found in self._classes]
+    if any(issubclass(kind, self._classes["Thing"]) for kind in kinds) and \
+            not any(issubclass(kind, (self._classes["Event"], self._classes["World"])) for kind in kinds):
+        self._held[name] = self.read(name)
+return self</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.read"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.read"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.read"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">15</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.read"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">read</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.read"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "name: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.read"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Any</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.read"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">One thing as the ontology states it, knowing its own name.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.read"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">found = read_object(self._ontology, name, self._classes)
+found.name = name
+return found</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.write"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.write"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.write"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">16</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.write"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">write</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.write"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.write"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">None</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.write"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">State in the ontology what every thing is now, and that what has ended is no more.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.write"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">stated = {self._ontology.short(axiom.parts[1].name) for axiom in self._ontology.axioms("ClassAssertion")
+          if self._ontology.short(axiom.parts[0].name) in self._classes}
+kept = {"world", *self._held, *(name for name in stated if self.is_event(name))}
+for name in stated - kept:
+    self._ontology.remove(*self._ontology.mentions(name))
+for name, thing in [*self._held.items(), ("world", self)]:
+    add_object(self._ontology, name, thing)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.is_event"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.is_event"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.is_event"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">17</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.is_event"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">is_event</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.is_event"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "name: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.is_event"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">bool</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.is_event"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Whether an individual is something that happened.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.is_event"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">return any(issubclass(self._classes[kind], self._classes["Event"])
+           for kind in self._ontology.classes_of(name) if kind in self._classes)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.happens"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.happens"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.happens"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">18</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.happens"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">happens</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.happens"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "by: str", "said: str", "must: str = \"\"", "being: str = \"\""]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.happens"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.happens"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Let something happen: what it requires is written in OWL, joins the world, and then it runs.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.happens"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">taken = [int(one[6:]) for one in self.individuals() if re.fullmatch(r"event_\d+", one)]
+name = f"event_{max(taken, default=0) + 1}"
+asked = self.what_it_requires(name, by, said, must)
+wrong = ""
+for _ in range(self.tries):
+    answer = ""
+    try:
+        answer = self.ask(asked + wrong)
+        after, told, new, ontology = self.after(answer, name, by, said, being)
+    except Exception as error:
+        self._hands.tell({"failed": f"{type(error).__name__}: {error}", "event": said})
+        if answer:
+            wrong = (f"\n\nYou answered:\n{answer}\n\nThat did not work:\n{self.what_went_wrong(error)}\n"
+                             f"Write the whole answer again with that put right.")
+        continue
+    self._ontology, self._classes, self._held = after._ontology, after._classes, after._held
+    self._hands.tell({"turn": self.turn, "by": by, "did": said, "told": told, "new": new, "ontology": ontology})
+    return told
+self._hands.tell({"turn": self.turn, "by": by, "did": said, "told": "", "new": [], "lost": True})
+return ""</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.what_went_wrong"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.what_went_wrong"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.what_went_wrong"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">19</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.what_went_wrong"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">what_went_wrong</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.what_went_wrong"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "error: Exception"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.what_went_wrong"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.what_went_wrong"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">A failure as whoever wrote the code needs it: which line of a world's code, and what it raised.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.what_went_wrong"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">lines = [f"in {step.name}: {step.line}" for step in traceback.extract_tb(error.__traceback__)
+         if step.filename.startswith("templated-") and not step.filename.startswith("templated-World-")]
+return "\n".join([*lines[-3:], f"{type(error).__name__}: {error}"])[-1500:]</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.after"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.after"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.after"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">20</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.after"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">after</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.after"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "answer: str", "name: str", "by: str", "said: str", "being: str = \"\""]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.after"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Any</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.after"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">The world as it is once an answer has joined it and the event has run; this world stays as it is.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.after"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">ontology = self.joined_by(answer)
+after = type(self)(**self.model_dump()).wake(ontology, self._hands)
+if name not in after.individuals() or not after.is_event(name):
+    raise ValueError(f"the answer states no individual {name} of the class Event or a class beneath it")
+self.keeps_to_the_laws(after)
+if being and not isinstance(after._held.get(being), after._classes["TemplatedAgent"]):
+    raise ValueError(f"the answer states no individual named exactly {being} of a class beneath TemplatedAgent")
+event = after.read(name)
+event.by, event.said, event.turn = by, said, self.turn
+wrong_one, refusal = "", False
+try:
+    told = self._hands.careful(lambda: event.happen(after))
+except self._hands.Refused as refused:
+    if being:
+        raise ValueError(f"{being} comes to be, and that rests on nobody's belief, so `happen` refuses nothing")
+    told, refusal = f"WISDOM -1: {refused}", True
+    after._held = {}
+    after.wake(ontology, self._hands)
+    for one, was in self._held.items():
+        now = type(after._held[one])
+        after._held[one] = now(**{held: value for held, value in was.model_dump().items() if held in now.model_fields})
+    wrong_one = by
+if not isinstance(told, str) or not told.strip():
+    raise ValueError(f"the happen of {type(event).__name__} must return what came of it, as text")
+for thing in [] if refusal else after.things():
+    if thing.name not in self._held and not isinstance(thing, after._classes["TemplatedAgent"]):
+        names = [one.name for one in after.things("TemplatedAgent") if re.search(rf"\b{re.escape(one.name)}\b", thing.about)]
+        if names or len(thing.about.split()) &gt; 6 or not re.match(r"(the|an?) |[A-Z]", thing.about):
+            raise ValueError(f"the `about` of {thing.name} is what a story calls it: a few words that begin with the, a or an and name "
+                                     f"nobody who lives here, like 'the old gate', and not {thing.about!r}; whose it is and what else "
+                                     f"there is to say of it goes in its fields")
+if being and being not in told:
+    raise ValueError(f"what is told of {being} coming to be does not name {being}: {told!r}; `happen` takes the name from the event's fields")
+if told.find(said) &gt; 0:
+    raise ValueError(f"what is told holds the whole of self.said, which already says who did what: {told!r}; tell it once")
+twice = re.search(rf"\b({'|'.join(agent.name for agent in after.things('TemplatedAgent')) or '-'}) \w+ \1\b(?!['’])", told)
+if twice:
+    raise ValueError(f"what is told names {twice[1]} twice, as if they did it to themselves: {told!r}; look at who is who")
+told = event.told = self._hands.plain(after.in_words(told, being))
+for agent in after.things("TemplatedAgent"):
+    was = self._held.get(agent.name)
+    agent.who = was.who if was else agent.who or agent.about
+    agent.memory = list(was.memory) if was else []
+    agent.wisdom = (was or type(agent)()).wisdom - (agent.name == wrong_one)
+    try:
+        seen = told if agent.name == by else self._hands.careful(lambda: event.noticed_by(agent, after))
+    except self._hands.Refused as refused:
+        raise ValueError(f"the noticed_by of {type(event).__name__} refuses ({refused}): what happened has happened, so it says "
+                                 f"what {agent.name} perceives of it, or '' for nothing") from None
+    seen = after.in_words(seen, being) if seen else ""
+    if seen:
+        agent.remember(f"turn {self.turn}: {said} → {seen}" if agent.name == by else f"turn {self.turn}: {seen}")
+add_object(ontology, name, event)
+after.write()
+known = set(class_names(self._ontology))
+new = [{"class": one, "is": read_class(ontology, one).class_description,
+        "python": read_class(ontology, one).render()} for one in class_names(ontology) if one not in known]
+new += [{"thing": thing.name, "shown": thing.shown(after)} for thing in after.things()
+        if thing.name not in self._held]
+return after, told, new, ontology.to_xml()</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.in_words"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.in_words"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.in_words"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">21</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.in_words"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">in_words</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.in_words"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "told: str", "being: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.in_words"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.in_words"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">What is told, each thing in it called what it is and not by the name code knows it by; everyone by their name.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.in_words"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">for agent in self.things("TemplatedAgent"):
+    for described in (agent.about, agent.who):
+        if agent.name != being and len(described.split()) &gt; 3 and described in told:
+            raise ValueError(f"what is told says who {agent.name} is where it should call {agent.name} by name: {told!r}")
+for thing in self.things():
+    if "_" in thing.name:
+        told = re.sub(rf"\b{re.escape(thing.name)}\b", lambda _: thing.about or thing.name.replace("_", " "), told)
+    elif re.match(r"(the|an?) ", thing.about) and thing.name.islower():
+        told = re.sub(rf"\b(in|into|at|to|from|by|near|toward|towards) {re.escape(thing.name)}\b",
+                      lambda found: f"{found[1]} {thing.about}", told)
+told = re.sub(r"\b(the|an?|The|An?) (the|an?) ", r"\1 ", told)
+return re.sub(r"(^|[.!?] )([a-z])", lambda found: found[1] + found[2].upper(), told)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.keeps_to_the_laws"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.keeps_to_the_laws"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.keeps_to_the_laws"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">22</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.keeps_to_the_laws"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">keeps_to_the_laws</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.keeps_to_the_laws"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "after: Any"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.keeps_to_the_laws"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">None</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.keeps_to_the_laws"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Refuse an answer that scripts someone, writes a class for one of those who live here, or unmakes what is there.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.keeps_to_the_laws"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">for name, was in self._held.items():
+    if not isinstance(after._held.get(name), after._classes["Thing"]):
+        raise ValueError(f"{name} is in the world and would no longer be a Thing; what is there ends only in a "
+                                 f"`happen` that calls world.end")
+    if isinstance(was, self._classes["TemplatedAgent"]) and \
+            not isinstance(after._held[name], after._classes["TemplatedAgent"]):
+        raise ValueError(f"{name} decides for itself and would no longer be a TemplatedAgent")
+for name in after._held:
+    if name in after._classes:
+        raise ValueError(f"{name} is both a thing and a class; give the thing a name of its own in small letters")
+    if name not in self._held and (not re.fullmatch(r"[A-Za-z_]\w*", name) or re.fullmatch(r"event_\d+", name)):
+        raise ValueError(f"{name} cannot name a thing: use one word of letters, digits and _, not event_ and a number")
+for name in class_names(after._ontology):
+    if name not in self._classes and not re.fullmatch(r"[A-Z][A-Za-z0-9]*", name):
+        raise ValueError(f"{name} cannot name a class: run its words together, each with a capital letter, like OldGate")
+living = {agent.name for agent in after.things("TemplatedAgent")}
+was, now = self.code(), after.code()
+script = ("act", "answers", "remember", "pass_time")
+scripted = {called: self.code_run(was, "TemplatedAgent", called) for called in script}
+for name in now:
+    for called, code in now[name].items():
+        if was.get(name, {}).get(called) == code:
+            continue
+        for part in ast.walk(ast.parse(code)):
+            texts = [part.value] if isinstance(part, ast.Constant) and isinstance(part.value, str) else []
+            named = [one for one in living for text in texts if re.search(rf"\b{one}\b", text)]
+            if named:
+                raise ValueError(f"the code of {name}.{called} names {named[0]}. A class is for anyone: take who it "
+                                         f"is about from self.by, the event's fields or the agent given")
+            brought = [one.name for one in part.names] if isinstance(part, ast.Import) else \
+                [part.module or ""] if isinstance(part, ast.ImportFrom) else []
+            if set(brought) - {"math", "re", "json"}:
+                raise ValueError(f"the code of {name}.{called} imports {brought[0]}. Nothing is imported but math, re "
+                                         f"and json, and nothing is random: who is asked decides, or world.ask judges")
+    if issubclass(after._classes[name], after._classes["TemplatedAgent"]):
+        for called in script:
+            if after.code_run(now, name, called) != scripted[called]:
+                raise ValueError(f"this would give every {name} a {called} of its own. Nobody is scripted: leave it "
+                                         f"as it is, and let the fields of {name} say how it is. What its body does as time "
+                                         f"passes goes in a field and `ages`, which changes fields and tells nothing")</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.code"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.code"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.code"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">23</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.code"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">code</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.code"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.code"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Dict[str, Dict[str, str]]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.code"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">The code of each piece of each class there is.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.code"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">return {name: {getattr(piece, "name", "code"): getattr(piece, "code", "")
+               for piece in read_class(self._ontology, name).pieces} for name in class_names(self._ontology)}</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.code_run"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.code_run"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.code_run"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">24</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.code_run"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">code_run</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.code_run"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "code: Dict[str, Dict[str, str]]", "name: str", "called: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.code_run"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.code_run"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">The code an object of a class runs for a method, wherever beneath it that is stated.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.code_run"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">stated = (code.get(kind.__name__, {}).get(called) for kind in self._classes[name].__mro__)
+return next((found for found in stated if found is not None), "")</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.individuals"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.individuals"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.individuals"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">25</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.individuals"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">individuals</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.individuals"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.individuals"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">List[str]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.individuals"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">The name of every individual the ontology speaks of.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.individuals"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">return list(dict.fromkeys(self._ontology.short(axiom.parts[1].name)
+                          for axiom in self._ontology.axioms("ClassAssertion")))</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.joined_by"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.joined_by"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.joined_by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">26</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.joined_by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">joined_by</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.joined_by"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "answer: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.joined_by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Any</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.joined_by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">A copy of the ontology with the OWL of an answer in it; what it says now replaces what was said before.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.joined_by"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">found = re.findall(r"```(?:turtle|ttl)?[ \t]*\n(.*?)\n```", answer, re.S)
+turtle = (found[-1] if found else answer).rstrip()
+said = Ontology.from_turtle(turtle if turtle.endswith(".") else f"{turtle} .", iri=self._ontology.iri)
+for axiom in said.axioms():
+    for part in axiom.walk():
+        called = said.short(part.name)
+        if ":" in called and called.partition(":")[0] not in self._ontology.prefixes:
+            raise ValueError(f"{called} is a name from another place. Everything in this world is named with a plain "
+                                     f"colon, like :{re.split('[:/#]', called)[-1]}")
+joined = self._ontology.__copy__()
+moved = Ontology(iri=joined.iri, prefixes=dict(joined.prefixes))
+moved.take_in(said)
+tags = ("DataPropertyAssertion", "ObjectPropertyAssertion")
+again = {(axiom.parts[0].name, axiom.parts[1].name) for tag in tags for axiom in moved.axioms(tag)
+         if moved.short(axiom.parts[0].name) != "t:pieces"}
+for tag in tags:
+    joined.remove(*(axiom for axiom in joined.axioms(tag)
+                    if (axiom.parts[0].name, axiom.parts[1].name) in again))
+joined.add(*moved.axioms())
+return joined</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.what_it_requires"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.what_it_requires"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.what_it_requires"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">27</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.what_it_requires"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">what_it_requires</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.what_it_requires"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "name: str", "by: str", "said: str", "must: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.what_it_requires"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.what_it_requires"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">The question that has the LLM write, in OWL, what an event requires and the event itself.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.what_it_requires"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">classes = "\n\n".join(self.outline(one) for one in class_names(self._ontology))
+things = "\n".join(f"- {thing.shown(self)}" for thing in self.things()) or "- nothing yet"
+past = [self.read(one) for one in self.individuals() if self.is_event(one)][-12:]
+living = [agent.name for agent in self.things("TemplatedAgent")]
+before = "\n".join(f"- turn {event.turn}: {event.said} → {event.told}" for event in past) or "- nothing yet"
+return f'''You are how a world comes to be. The world is an OWL ontology, and the code it runs on is stated in that ontology.
+Nothing is made before something needs it. Reason backwards: something has just happened, so what must exist for it to
+have happened? Whatever of that the world lacks, you write in OWL now, and it joins the world for good.
+
+THE CLASSES THERE ARE
+{classes}
+
+THE THINGS THERE ARE
+{things}
+
+WHAT HAPPENED BEFORE
+{before}
+
+WHAT HAS JUST HAPPENED (turn {self.turn}, by {by or 'nobody'})
+{said}
+{must}
+WRITE, in OWL, as Turtle (the prefixes : owl: rdfs: xsd: and t: are known):
+1. Each class this requires that does not exist yet: a kind of thing beneath Thing, or a kind of event beneath Event.
+   Give it the fields and methods that make it what it is, so that it goes on mattering after this event. Use a class
+   that exists when one fits; never make a second one for the same thing. A class is named like OldGate.
+2. Each thing this requires that does not exist yet, as an individual of its class, with what its fields hold. Give a
+   thing its own name in small letters, one word, like old_gate, and an `about`, what a story would call it: a few words that
+   begin with the, a or an and name nobody, like "the old gate"; whose it is and all else there is to say of it goes in its fields.
+3. The event itself: the individual {name}, of the class Event or, better, of a class of event beneath it, whose `happen`
+   does to the world what this event does, and returns in one or two plain sentences what really came of it, for a reader
+   who sees no code: someone is called by their `name`, a thing by its `about` just as it stands, with no "the" and no number before it; it
+   reads as a story does: "one loaf" and "two loaves", never "1 loaf(s)", and "lifts his head", never the name twice. Where not
+   everyone would perceive it, or not the same way, its class also has `noticed_by`.
+
+WHAT SOMEONE BELIEVES IS NOT YET SO. The words above are those of {by or 'nobody'}, who may be wrong. What they do may call up
+things nobody had mentioned. But where they act on something having happened or being so (a sound heard, a door open, food
+left), that is a belief: hold it against the things there are and what happened before. Where the world bears it out,
+or says nothing against it and it would naturally be there, it is so. Where it names something someone or something
+would have had to do, and nobody did, it is false: `happen` then calls world.refuse(thought, fact), each a clause, such
+as "you heard the gate creak" and "nobody had touched it since morning". Nothing is agreed to, given, taken or promised for someone else: where this needs another's yes, `happen`
+puts it to them with their own `answers`, and what they say is what happens. An offer is only an offer. Write `happen` so
+that it looks in the world each time, with world.the, world.things and world.events, and does not take it from a field of the event.
+
+THE CODE in `happen(self, world)`, `noticed_by(self, agent, world)`, `pass_time(self, world)` and any other method is plain
+Python. `self.by` is the name of who did it, `self.said` the whole sentence above; `agent` is an agent itself, so compare agent.name with a name. world.the("old_gate") is the thing of that name, which must be there, and
+setting its fields changes it. world.things("Gate") is every one of a kind; world.events("Opening", last=2) is every event of a kind in this
+turn and the two before it, each with its by, said, told and own fields; world.make("Egg", "egg_1", warm=True) makes another;
+world.end("egg_1") ends one; where someone else has to answer or agree, they do so themselves: world.the(name).answers(world,
+"what is put to them") returns their own words, and world.ask("...") asks an LLM to judge, for instance whether those
+words are a yes. Nothing is random and nothing is imported. A class works for anyone and any thing, with what
+differs held in the event's fields{f": no t:code may hold the names {', '.join(living)}" if living else ""}. Fields hold text, numbers, true or false, lists of these, or the name of another
+thing, and a thing can be given only the fields its class has. Never write `act`, `answers` or `pass_time` for an agent, never touch `who`,
+`memory` or `wisdom`: what someone does they decide themselves, and what they perceive is remembered for them.
+
+AN EXAMPLE. For "Mara pushes the old gate open" in a world without gates, where this event is event_7:
+```turtle
+:Gate a owl:Class ; rdfs:subClassOf :Thing ;
+    t:class_description "A gate that closes a way." ;
+    t:pieces [ a t:FieldPiece ; t:name "is_open" ; t:type "bool" ; t:code "False" ; t:description "Whether one can go through" ] .
+
+:Opening a owl:Class ; rdfs:subClassOf :Event ;
+    t:class_description "Someone opens something that opens." ;
+    t:pieces [ a t:FieldPiece ; t:name "what" ; t:type "str" ; t:code "''" ; t:description "The name of what is opened" ] ,
+             [ a t:MethodPiece ; t:name "happen" ; t:parameters ( "self" "world" ) ; t:return_type "str" ; t:code """
+gate = world.the(self.what)
+if gate.is_open:
+    world.refuse(f"{{gate.about}} was shut", "it already stood open")
+gate.is_open = True
+return f"{{self.by}} opens {{gate.about}}, and the way is free."
+""" ] .
+
+:old_gate a :Gate ; :about "the old gate" .
+:event_7 a :Opening ; :what "old_gate" .
+```
+The t:code of a field is its default, as Python, so a text stands in its own quotes: t:code "'fresh'". A class that exists is changed the same way: state the piece that is
+new or different, and it takes its place.
+
+Answer with one ```turtle block and nothing after it.'''</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.outline"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.outline"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.outline"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">28</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.outline"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">outline</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.outline"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "name: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.outline"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">str</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.outline"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">A class as someone who is to use it needs it: what it is, its fields and its methods.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.outline"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">definition = read_class(self._ontology, name)
+lines = [f"{name}({', '.join(definition.base_classes)}): {definition.class_description}"]
+for piece in definition.pieces:
+    called = getattr(piece, "name", "_")
+    if called.startswith("_"):
+        continue
+    described = f": {piece.description}" if piece.description else ""
+    if hasattr(piece, "decorators"):
+        lines.append(f"  .{called}({', '.join(piece.parameters[1:])}){described}")
+    else:
+        lines.append(f"  {called} ({piece.type}){described}")
+return "\n".join(lines)</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.spawn"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.spawn"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.spawn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">29</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.spawn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">spawn</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.spawn"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self", "name: str", "who: str"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.spawn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">None</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.spawn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">An agent comes to be, which is an event that requires it.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.spawn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">if name in self._held or name in self._classes:
+    raise ValueError(f"{name} already lives in this world" if name in self._held else f"{name} names a kind of thing here")
+self.happens("", f"{name} comes to be: {who}", must=f"""This requires an individual named exactly {name}, of a class beneath TemplatedAgent that you write for who {name} is, with the
+fields that change as {name} lives. {name}'s `who` and `memory` are kept for it; do not state them. It also requires the place
+{name} is in and what {name} could not be who it is without; but no one else who decides for themselves: they come
+when they come.
+""", being=name)
+if name not in self._held:
+    raise ValueError(f"{name} could not be brought into the world")
+self._held[name].who = who
+self.write()</Literal>
+  </DataPropertyAssertion>
+  <ClassAssertion>
+    <Class abbreviatedIRI="t:MethodPiece"/>
+    <NamedIndividual IRI="#World.live_a_turn"/>
+  </ClassAssertion>
+  <ObjectPropertyAssertion>
+    <ObjectProperty abbreviatedIRI="t:pieces"/>
+    <NamedIndividual IRI="#World"/>
+    <NamedIndividual IRI="#World.live_a_turn"/>
+  </ObjectPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:position"/>
+    <NamedIndividual IRI="#World.live_a_turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">30</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:name"/>
+    <NamedIndividual IRI="#World.live_a_turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">live_a_turn</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:parameters"/>
+    <NamedIndividual IRI="#World.live_a_turn"/>
+    <Literal datatypeIRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON">["self"]</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:return_type"/>
+    <NamedIndividual IRI="#World.live_a_turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">None</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:description"/>
+    <NamedIndividual IRI="#World.live_a_turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">Every thing lets a turn pass, and every agent does something.</Literal>
+  </DataPropertyAssertion>
+  <DataPropertyAssertion>
+    <DataProperty abbreviatedIRI="t:code"/>
+    <NamedIndividual IRI="#World.live_a_turn"/>
+    <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#string">self.turn += 1
+for name in [thing.name for thing in self.things()]:
+    if name not in self._held:
+        continue
+    try:
+        if isinstance(self._held[name], self._classes["TemplatedAgent"]):
+            self._hands.careful(lambda: self._held[name].ages(self))
+        told = self._hands.careful(lambda: self._held[name].pass_time(self))
+        told = self._hands.plain(self.in_words(str(told), "")) if told else ""
+    except Exception as error:
+        told = ""
+        self._hands.tell({"failed": f"{name}, as time passes: {error}", "event": ""})
+    if told and not any(line.partition(": ")[2] == told for agent in self.things("TemplatedAgent") for line in agent.memory):
+        for agent in self.things("TemplatedAgent"):
+            agent.remember(f"turn {self.turn}: {told}")
+        self._hands.tell({"turn": self.turn, "by": name, "did": "Time passes.", "told": told, "new": []})
+self.write()
+for name in [agent.name for agent in self.things("TemplatedAgent")]:
+    if name not in self._held:
+        continue
+    try:
+        does = self._held[name].act(self)
+    except self._hands.Silent as error:
+        self._hands.tell({"failed": f"{name} was not heard: {error}", "event": ""})
+        continue
+    self.happens(name, does)</Literal>
+  </DataPropertyAssertion>
+</Ontology>

@@ -1,58 +1,39 @@
-import sys, pathlib
+"""The plain gate: a belief the facts bear out becomes a fact, and one they do not costs WISDOM."""
+import pathlib
+import sys
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from dogworld import (World, Stats, Agent, RngSpec, action, perception, propose,
-                      gate_perception)
+from dogworld.gate import gate_perception  # noqa: E402
+from dogworld.stats import Stats  # noqa: E402
+from dogworld.world import World  # noqa: E402
 
 PENALTY = "You thought you heard an owl. In fact, there was not one when you looked."
 
 
-class Dog(Agent):
-    name = "dog"
-
-    @perception(requires="owl_hooted@{t}", abduces="near({self},owl)", penalty=PENALTY)
-    def bark(self):
-        return "WOOF!"
+def judged(world, stats):
+    return gate_perception(world, stats, "owl_hooted@1", "near(dog,owl)", told="WOOF!", penalty=PENALTY, by="dog.bark")
 
 
-class Mover(Agent):
-    name = "dog"
-
-    @perception(requires="saw_field@{t}", abduces="at({self},field)", penalty="No field in sight.")
-    def go_field(self):
-        return "trots to the field"
-
-
-def test_warranted_pass_closes_abduction():
-    w, s = World(), Stats()
-    dog = Dog()
-    w.close("owl_hooted@1")
-    v = gate_perception(w, s, dog, dog.manifest["bark"], propose(dog, dog.manifest["bark"], t=1))
-    assert v.passed and v.text == "WOOF!"
-    assert w.warrants("near(dog,owl)")          # abduced backward, reified on warrant
-    assert s.get("WISDOM") == 10                 # no penalty
+def test_a_warranted_belief_closes_what_it_implies():
+    world, stats = World(), Stats()
+    world.close("owl_hooted@1")
+    verdict = judged(world, stats)
+    assert (verdict.passed, verdict.text, verdict.reason) == (True, "WOOF!", "warranted")
+    assert world.warrants("near(dog,owl)") and world.enables["owl_hooted@1"] == {"near(dog,owl)"}
+    assert stats.get("WISDOM") == 10
 
 
-def test_unwarranted_returns_wisdom_penalty():
-    w, s = World(), Stats()
-    dog = Dog()
-    # nothing hooted at t=1
-    v = gate_perception(w, s, dog, dog.manifest["bark"], propose(dog, dog.manifest["bark"], t=1))
-    assert not v.passed
-    assert v.text == f"WISDOM -1: {PENALTY}"     # literally returned from bark
-    assert s.get("WISDOM") == 9
-    assert not w.warrants("near(dog,owl)")       # nothing abduced
+def test_an_unwarranted_belief_costs_wisdom_and_closes_nothing():
+    world, stats = World(), Stats()
+    verdict = judged(world, stats)
+    assert (verdict.passed, verdict.text, verdict.reason) == (False, f"WISDOM -1: {PENALTY}", "unwarranted")
+    assert stats.get("WISDOM") == 9 and not world.facts
 
 
-def test_inconsistent_abduction_is_penalized():
-    w, s = World(), Stats()
-    w.declare_functional("at", subject_arity=1)
-    w.close("at(dog,barn)")                       # the dog is already at the barn
-    w.close("saw_field@1")                        # the warrant IS present...
-    mover = Mover()
-    v = gate_perception(w, s, mover, mover.manifest["go_field"],
-                        propose(mover, mover.manifest["go_field"], t=1))
-    # warrant present but abduced at(dog,field) contradicts at(dog,barn) -> penalty (B)
-    assert not v.passed and "inconsistent" in v.reason
-    assert s.get("WISDOM") == 9
-    assert not w.warrants("at(dog,field)")
+def test_a_belief_that_contradicts_what_holds_costs_wisdom():
+    world, stats = World(), Stats()
+    world.close("owl_hooted@1")
+    world.close("!near(dog,owl)")
+    verdict = judged(world, stats)
+    assert not verdict.passed and verdict.reason.startswith("inconsistent:") and stats.get("WISDOM") == 9

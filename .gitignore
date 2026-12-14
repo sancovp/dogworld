@@ -6,11 +6,8 @@ build/
 dist/
 .eggs/
 
-# Dogworld runtime artifacts (local state, never committed)
-*.db
-*.pkl
-.rulecatcher.db
-.corcc.db
+# Worlds you spawn
+worlds/
 
 # Env / tooling
 .venv/

@@ -1,19 +1,9 @@
-"""circuit — lift warranted routes into composable UCO Chains with gated conduction.
+"""A route as a chain that can be run: it stops at the first step the world does not warrant.
 
-A learned SOP is a recorded route. A **Circuit** is that route LIFTED into a reusable component on
-**universal-chain-ontology (UCO)**: each gated step is a UCO `Link` that conducts only where its
-junction is WARRANTED; a Circuit is a UCO `Chain` of them. Because a Chain IS a Link (UCO is
-homoiconic), a Circuit-of-Circuits IS a Circuit — composition closes for free. And UCO's Chain
-short-circuits on a non-SUCCESS link, so a Circuit **stops at the first unwarranted junction** —
-sound conduction, for free: you can't conduct a lie.
+A circuit can stand as a step inside another. What it needs from outside, and what it gives, are worked out from its steps: it
+needs every warrant none of them provides, and gives every fact none of them uses up.
 
-Terminals are INFERRED (the graph-theoretic definition): the **input** terminals are the warrants
-the circuit CONSUMES that nothing inside PRODUCES (external preconditions); the **output** terminals
-are the facts it PRODUCES that nothing inside CONSUMES (its deliverables). Internal couplings (a fact
-produced by one step and consumed by the next) are hidden — exactly like a real component's wiring.
-
-Requires `universal-chain-ontology` (`pip install dogworld[circuits]`). The dogworld core stays
-stdlib-only; circuits are the optional, composable layer.
+Needs `universal-chain-ontology`: `pip install "dogworld[circuits]"`.
 """
 from __future__ import annotations
 
@@ -33,8 +23,7 @@ from .world import World
 
 if HAVE_UCO:
     class GatedStep(Link):
-        """A UCO Link whose conduction is GATED by a warrant: SUCCESS (and close its product) if
-        warranted, BLOCKED if not. UCO's Chain stops at a BLOCKED link → sound conduction."""
+        """A step that happens, and gives what it gives, only where the world warrants it."""
 
         def __init__(self, step: Step):
             self.step = step
@@ -43,12 +32,14 @@ if HAVE_UCO:
         async def execute(self, context=None, **kw):
             ctx = dict(context or {})
             world: World = ctx["world"]
-            warrant = self.step.warrant.format(place=self.step.place) if self.step.warrant else ""
+            warrant, product = self.step.needs(ctx.get("places")), self.step.gives(ctx.get("places"))
             if warrant and not world.warrants(warrant):
                 return LinkResult(status=LinkStatus.BLOCKED, context=ctx,
                                   error=f"junction not warranted: {warrant}")
-            if self.step.produces:               # conducting the junction closes its product
-                world.close(self.step.produces.format(place=self.step.place), by=f"circuit:{self.name}")
+            if product:                          # conducting the junction closes its product, if the world lets it
+                closed, why = world.close(product, by=self.name, enablers=(warrant,) if warrant else ())
+                if not closed:
+                    return LinkResult(status=LinkStatus.BLOCKED, context=ctx, error=f"product refused: {why}")
             ctx.setdefault("conducted", []).append(self.name)
             return LinkResult(status=LinkStatus.SUCCESS, context=ctx)
 
@@ -58,8 +49,8 @@ if HAVE_UCO:
 
 
 def _terminals(steps: list[Step]) -> tuple[set[str], set[str]]:
-    produced = {s.produces for s in steps if s.produces}
-    consumed = {s.warrant for s in steps if s.warrant}
+    produced = {s.gives() for s in steps if s.produces}
+    consumed = {s.needs() for s in steps if s.warrant}
     return consumed - produced, produced - consumed     # inputs, outputs
 
 
@@ -70,11 +61,14 @@ class Circuit:
     inputs: set
     outputs: set
     sop: SOP | None = None
-    steps: list = field(default_factory=list)   # the FLATTENED leaf steps (so composites infer terminals)
+    steps: list = field(default_factory=list)   # every step, those of the circuits inside it included
 
-    def conduct(self, world: World):
-        """Run the circuit against the world (UCO LinkResult: SUCCESS, or BLOCKED-at-junction)."""
-        return asyncio.run(self.chain.execute({"world": world}))
+    def conduct(self, world: World, places: "dict[str, str] | None" = None):
+        """Run the circuit in a world, to its end or to the step it stops at.
+
+        `places` carries it from the places it was learned in to others: `{"forest": "barn"}`.
+        """
+        return asyncio.run(self.chain.execute({"world": world, "places": places}))
 
     def conducts(self, world: World) -> bool:
         return self.conduct(world).status == LinkStatus.SUCCESS
@@ -86,7 +80,7 @@ class Circuit:
 
 
 def lift(sop: SOP) -> Circuit:
-    """Lift a learned SOP into a Circuit (a UCO Chain of GatedSteps) with inferred terminals."""
+    """Make a circuit of a route."""
     if not HAVE_UCO:
         raise RuntimeError("circuits need universal-chain-ontology: pip install dogworld[circuits]")
     chain = Chain(sop.slug, [GatedStep(s) for s in sop.steps])
@@ -95,10 +89,7 @@ def lift(sop: SOP) -> Circuit:
 
 
 def compose(name: str, parts: list, *, sop: SOP | None = None) -> Circuit:
-    """Build a hierarchical Circuit from `parts` (each a Circuit OR a Step). Because a UCO Chain IS
-    a Link, a sub-Circuit's chain embeds directly as a link in the parent — Circuit-of-Circuits.
-    Terminals are inferred over the FLATTENED leaf steps; conduction composes (the shared `world`
-    threads sub-products to later steps), and UCO short-circuits a BLOCKED junction at any depth."""
+    """Make one circuit of several, each a circuit or a step, run in order."""
     if not HAVE_UCO:
         raise RuntimeError("circuits need universal-chain-ontology: pip install dogworld[circuits]")
     links, leaves = [], []
@@ -123,18 +114,16 @@ def _find_sub(seq: list, sub: list) -> "int | None":
 
 
 def refactor_by_motif(sops: list[SOP], *, min_len: int = 2):
-    """Lift the top recurring motif into ONE shared sub-circuit, and rebuild each SOP that contains
-    it as a composite that REFERENCES the sub-circuit (instead of inlining the steps). The motifs
-    become shared sub-circuits — the hierarchy forms. Returns (sub_circuit, [rebuilt Circuits])."""
+    """Make a circuit of the run of steps most shared between routes, and build each route that holds it on that circuit."""
     motifs = detect(sops, min_len=min_len)
     if not motifs:
         return None, [lift(s) for s in sops]
     motif = motifs[0]
-    msig = [(s.agent, s.action, s.warrant) for s in motif]
+    msig = [_same(s) for s in motif]
     sub = compose("sub:" + "-".join(s.action for s in motif), list(motif))
     rebuilt = []
     for sop in sops:
-        seq = [(s.agent, s.action, s.warrant) for s in sop.steps]
+        seq = [_same(s) for s in sop.steps]
         i = _find_sub(seq, msig)
         if i is None:
             rebuilt.append(lift(sop))
@@ -144,10 +133,14 @@ def refactor_by_motif(sops: list[SOP], *, min_len: int = 2):
     return sub, rebuilt
 
 
+def _same(step: Step) -> tuple:
+    """What makes two steps the same one: who does what, on which fact."""
+    return (step.agent, step.action, step.needs())
+
+
 def detect(sops: list[SOP], *, min_len: int = 2) -> list[list[Step]]:
-    """Detect recurring warranted sub-paths (motifs) across SOPs — candidates to lift as shared
-    sub-circuits. A motif = a contiguous run (by (agent, action, warrant) signature) in ≥2 SOPs."""
-    def sig(s: Step): return (s.agent, s.action, s.warrant)
+    """The runs of steps that two or more routes share."""
+    sig = _same
     counts: dict[tuple, int] = {}
     for sop in sops:
         seq, seen = [sig(s) for s in sop.steps], set()
@@ -163,7 +156,7 @@ def detect(sops: list[SOP], *, min_len: int = 2) -> list[list[Step]]:
 
 
 def give_circuit(agent, circuit: Circuit) -> None:
-    """Dogfood: attach a lifted circuit to an agent as a capability it can conduct."""
+    """Let an agent run a circuit by name."""
     if not hasattr(agent, "circuits"):
         agent.circuits = []
     agent.circuits.append(circuit)

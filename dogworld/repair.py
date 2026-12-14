@@ -1,14 +1,9 @@
-"""repair — the 5th circuit role: fix a STALE circuit, gated by re-conduction.
+"""A circuit that no longer runs, mended.
 
-A circuit goes stale when `conduct()` BLOCKS at a junction whose warrant no longer holds. The
-repairer finds a PRODUCER of that missing warrant (a Step or a whole sub-Circuit whose output is the
-needed fact and whose own precondition holds NOW), splices it in just before the broken junction,
-and ADMITS the repair only if the patched circuit then CONDUCTS — sound repair: you can't admit a
-repair that doesn't conduct. If no conductable producer exists, repair escalates to the author
-(re-derive). Diagnosis runs on a `world.copy()` so it never mutates the real world.
+Where it stops, a fact is missing. A step or a circuit that gives that fact, and can itself run now, is put in just before that
+point, and the result is kept only if it then runs to its end. Everything is tried on a copy of the world first.
 
-The miner/conductor/composer/author/repairer set is now complete — dogworld is a full Generator.
-Requires `dogworld[circuits]` (UCO).
+Needs `universal-chain-ontology`: `pip install "dogworld[circuits]"`.
 """
 from __future__ import annotations
 
@@ -38,20 +33,17 @@ def _broken_warrant(result) -> "str | None":
 
 
 def _produces(part, fact: str) -> bool:
-    return (fact in part.outputs) if isinstance(part, Circuit) else (part.produces == fact)
+    return (fact in part.outputs) if isinstance(part, Circuit) else (part.gives() == fact)
 
 
 def _precondition_holds(part, world: World) -> bool:
     if isinstance(part, Circuit):
         return all(world.warrants(t) for t in part.inputs)
-    return (not part.warrant) or world.warrants(part.warrant)
+    return (not part.warrant) or world.warrants(part.needs())
 
 
 def repair(circuit: Circuit, world: World, producers: list) -> RepairResult:
-    """Repair `circuit` against `world` using `producers` (Steps/Circuits that close facts).
-
-    Splice a conductable producer of the broken warrant before the broken junction; admit the patch
-    ONLY if it then conducts on the real world. Returns the repaired Circuit on success."""
+    """Mend `circuit` for `world` with one of `producers`, the steps and circuits that can give it what it lacks."""
     if not HAVE_UCO:
         raise RuntimeError("repair needs dogworld[circuits] (universal-chain-ontology)")
     diag = circuit.conduct(world.copy())                 # diagnose without mutating the real world
@@ -66,9 +58,10 @@ def repair(circuit: Circuit, world: World, producers: list) -> RepairResult:
     # splice the producer just before the broken junction
     steps = list(circuit.steps)
     idx = next((i for i, s in enumerate(steps)
-                if (s.warrant.format(place=s.place) if s.warrant else "") == W), len(steps))
+                if s.needs() == W), len(steps))
     parts = steps[:idx] + [prod] + steps[idx:]
     repaired = compose(f"{circuit.name} (repaired)", parts, sop=circuit.sop)
-    if repaired.conduct(world).status == LinkStatus.SUCCESS:   # GATE the repair on the real world
+    if repaired.conducts(world.copy()):     # tried on a copy, so a patch that fails leaves nothing in the world
+        repaired.conduct(world)
         return RepairResult(True, repaired, f"spliced a producer of {W!r}; the patch conducts")
     return RepairResult(False, None, "the patch did not conduct — rejected")

@@ -1,16 +1,8 @@
-"""World — the constraint store of CLOSED facts (the only certifier).
+"""The store of facts the rest of these parts stand on: it refuses a contradiction.
 
-Facts are predicate strings: `pred(arg1,arg2,...)`, e.g. `near(dog,owl)`, `owl_hooted@3`.
-Negation convention: a leading `!` (`!near(dog,owl)`). Contradiction is detected two ways:
-
-  1. negation     — F and !F cannot both be closed.
-  2. functional   — a predicate declared functional in its first k "subject" args may hold
-                    only ONE value-tuple per subject (e.g. `at(dog, _)`: the dog is at one
-                    place). Closing `at(dog,field)` when `at(dog,barn)` is closed = contradiction.
-
-This is the decidable fragment the gate is SOUND over: `warrants` = exact membership,
-`consistent_with` = negation + functional checks. No external DB; in-memory, with optional sqlite
-snapshotting for persistence (local file only).
+A fact is a string, `near(dog,owl)` or `heard(dog,owl)@3`, and its denial begins with `!`. A fact is refused when its denial
+is held, or when its predicate was declared functional and another value is held for the same subject: a dog at the barn is
+not at the field. Nothing else is inferred. Facts live in memory, and can be kept in a sqlite file.
 """
 from __future__ import annotations
 
@@ -50,22 +42,22 @@ class World:
     def __init__(self) -> None:
         self.facts: set[str] = set()
         self.events: list[str] = []
-        # functional[pred] = k : the first k args are the subject; the rest must be unique per subject
+        # functional[pred] = k: the first k arguments are the subject, which has one value for the rest
         self._functional: dict[str, int] = {}
-        # catalysis bookkeeping (the enablement DAG): which closed fact ENABLED which other
-        self.enables: dict[str, set[str]] = {}      # f -> {g : f enabled g}   (catalysis edges)
+        # which fact made which other possible
+        self.enables: dict[str, set[str]] = {}      # f -> {g : f enabled g} 
         self.enabler_of: dict[str, set[str]] = {}   # g -> {f : f enabled g}
-        self.food: set[str] = set()                 # facts closed spontaneously (by actions = the food set)
-        self.closed_by: dict[str, str] = {}         # fact -> agent.method that closed it (for fitness)
+        self.food: set[str] = set()                 # facts that needed no other
+        self.closed_by: dict[str, str] = {}         # fact -> who brought it about
 
     # ---- schema ----------------------------------------------------------------
     def declare_functional(self, pred: str, subject_arity: int = 1) -> None:
         """Declare `pred` functional: one value-tuple per subject (the first `subject_arity` args)."""
         self._functional[pred] = subject_arity
 
-    # ---- the consistency check (the |= over the decidable fragment) -------------
+    # ---- what contradicts what ---------------------------------------------------
     def consistent_with(self, fact: str) -> tuple[bool, str]:
-        """Return (ok, reason). ok=False means closing `fact` would contradict closed facts."""
+        """Whether a fact can be held beside what is held, and why not."""
         f = Fact.parse(fact)
         # 1. negation conflict
         if f.neg:
@@ -87,14 +79,12 @@ class World:
                                    f"{other!r} already closed, cannot also close {fact!r}")
         return True, "ok"
 
-    # ---- closure (reify on warrant) --------------------------------------------
+    # ---- holding a fact ----------------------------------------------------------
     def close(self, fact: str, *, note: str = "", enablers: tuple[str, ...] = (),
               food: bool = False, by: str = "") -> tuple[bool, str]:
-        """Close a fact iff consistent. Returns (closed, reason).
+        """Hold a fact, if nothing held contradicts it. Returns whether it is held, and why not.
 
-        `enablers` = the already-closed facts that warranted this one (the catalysis edges
-        f -> fact). `food=True` marks a spontaneous close (by an action) = the food set that
-        grounds the autocatalytic set. `by` = the agent.method that closed it (for fitness).
+        `enablers` are the facts that made this one possible, `food` marks one that needed none, and `by` is who brought it about.
         """
         ok, reason = self.consistent_with(fact)
         if not ok:
@@ -113,11 +103,11 @@ class World:
         return True, "ok"
 
     def warrants(self, fact: str) -> bool:
-        """Does the world KNOW this fact (Mode-B 'when you looked')? Exact membership."""
+        """Whether this very fact is held."""
         return fact in self.facts
 
     def copy(self) -> "World":
-        """A deep-enough copy (facts + catalysis bookkeeping) — for non-mutating diagnosis/repair."""
+        """A copy to try things on, what made what possible along with it."""
         w = World()
         w.facts = set(self.facts)
         w.events = list(self.events)

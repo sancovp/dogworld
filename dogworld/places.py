@@ -1,14 +1,7 @@
-"""places — the world chart: dirs ARE places; agents move between them; proximity gates warrants.
+"""Folders as places one moves between.
 
-Isaac's design: a place is a directory. Its `place.md` lists the AFFORDANCES available there
-(what you can attempt) and the EXITS (where you can go = Read-breadcrumbs to neighbor dirs). An
-agent is AT one place; its capability = intrinsic tools (its manifest) ∪ the place's affordances.
-Two agents at the same place are PROXIMATE (can perceive/share). Crucially, **a belief's warrant
-can only exist where its cause is** — so navigating to the right place is part of being valid.
-
-On heaven, an agent Read()-ing into a place dir autoloads its `.claude` loadout natively. On the
-host we replicate that effect: the engine reads the place's chart and injects it into the live
-LLM call (same semantics, host-runnable). Pure stdlib; no neo4j.
+Each folder holds a `place.md` that says what can be done there and where one can go from it. Whoever is in the same place can
+perceive each other and lend each other what they can do.
 """
 from __future__ import annotations
 
@@ -19,8 +12,8 @@ from pathlib import Path
 @dataclass
 class Place:
     name: str
-    affords: list[str] = field(default_factory=list)   # what you can ATTEMPT here
-    exits: list[str] = field(default_factory=list)      # neighbor places (where you can GO)
+    affords: list[str] = field(default_factory=list)   # what can be done here
+    exits: list[str] = field(default_factory=list)      # where one can go from here
     desc: str = ""
     path: Path | None = None
 
@@ -40,7 +33,7 @@ def _parse_place(md: Path) -> Place:
 
 
 class PlaceWorld:
-    """The world chart loaded from a dir-tree of places (each dir has a `place.md`)."""
+    """The places found beneath a folder, and who is where."""
 
     def __init__(self, root: str | Path) -> None:
         self.root = Path(root)
@@ -49,14 +42,14 @@ class PlaceWorld:
             p = _parse_place(md)
             self.places[p.name] = p
         self.location: dict[str, str] = {}     # agent_name -> place_name
-        self.shares: dict[str, list[str]] = {}  # agent -> skills it LENDS to co-located agents
+        self.shares: dict[str, list[str]] = {}  # agent -> what it lends whoever is in the same place
 
     def register_share(self, agent: str, skills: list[str]) -> None:
-        """Skills this agent makes available to anyone PROXIMATE to it (the owl lends `see`)."""
+        """What an agent lets anyone in the same place do."""
         self.shares[agent] = list(skills)
 
     def shared_with(self, agent: str) -> dict[str, list[str]]:
-        """{co-located agent -> skills it lends here} — capability gained by being near others."""
+        """What an agent can do here because others in the same place lend it."""
         place = self.location.get(agent)
         return {a: self.shares[a] for a in self.occupants(place, exclude=agent)
                 if self.shares.get(a)}
@@ -81,7 +74,7 @@ class PlaceWorld:
         return True, f"{agent} moved to {dest}"
 
     def chart_for(self, agent: str) -> str:
-        """The place loadout injected into the agent's context (its 'where am I' view)."""
+        """What an agent is told of the place it is in."""
         p = self.here(agent)
         others = self.occupants(p.name, exclude=agent)
         lent = self.shared_with(agent)
@@ -95,7 +88,7 @@ class PlaceWorld:
         )
 
     def capability(self, agent: str, intrinsic: list[str]) -> set[str]:
-        """The full action-set available to `agent` NOW = intrinsic ∪ place affords ∪ co-located shares."""
+        """Everything an agent can do now: by itself, because of the place, and because of who is there."""
         cap = set(intrinsic) | set(self.here(agent).affords)
         for sk in self.shared_with(agent).values():
             cap |= set(sk)

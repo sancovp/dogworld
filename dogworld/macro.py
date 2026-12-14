@@ -1,15 +1,9 @@
-"""macro — retrieve a learned circuit and conduct it as a single macro-action.
+"""A library of routes that finds the one fit for a goal and runs it whole.
 
-Instead of re-deriving a route step-by-step every run, an agent SEARCHES its library of learned
-circuits (the RAG) for one that fits the goal, checks its INPUT terminals hold in the current world,
-and CONDUCTS the whole gated route in one move. Two soundness checks compose:
-  1. conductability — the retrieved circuit's input terminals must be warranted NOW (else it can't fire);
-  2. gated conduction — the gate re-validates each junction as the circuit runs (UCO short-circuits a
-     BLOCKED link). So a macro-action completes only if every junction is warranted — sound by construction.
+A route fits when what it needs from outside is held by the world now. One that runs to its end is ranked higher the next
+time; one that goes unused fades, and can be dropped.
 
-If nothing conductable is retrieved, the agent falls back to deriving atomic actions. Keyword retrieval
-by default (stdlib); promote SOPs to skill nodes for skilltree's BM25 RAG (`sop.promote_to_skill`).
-Requires `dogworld[circuits]` (UCO) to lift/conduct.
+Needs `universal-chain-ontology`: `pip install "dogworld[circuits]"`.
 """
 from __future__ import annotations
 
@@ -25,11 +19,7 @@ except Exception:                       # pragma: no cover
 
 
 class CircuitLibrary:
-    """A SELF-CURATING library of learned routes. Retrieval ranks by relevance then a PROMOTION
-    score (`fitness` × catalysis + `run_count` reuse); a successful macro REINFORCES (run_count++);
-    `decay` ages unreinforced routes; `prune` drops the dead. So the most catalytic, most-reused
-    circuits rise to the top of the RAG and the rarely-conductable ones fade — the tower curates
-    itself (a usage-weighted bandit over proven routes)."""
+    """Routes ranked by how well they answer a search, then by what they made possible and how often they were used."""
 
     def __init__(self, sops: list[SOP] | None = None, *, w_fitness: float = 1.0) -> None:
         self.sops: list[SOP] = list(sops or [])
@@ -39,11 +29,11 @@ class CircuitLibrary:
         self.sops.append(sop)
 
     def score(self, sop: SOP) -> float:
-        """Promotion score: catalytic value + proven reuse."""
+        """What a route made possible, and how often it was used."""
         return self.w_fitness * sop.fitness + sop.run_count
 
     def retrieve(self, query: str) -> list[SOP]:
-        """Rank by keyword relevance, then by PROMOTION score (so promoted routes surface first)."""
+        """The routes that answer a search, the best first."""
         terms = [t for t in re.split(r"\W+", query.lower()) if t]
         scored = []
         for s in self.sops:
@@ -57,12 +47,12 @@ class CircuitLibrary:
 
     # ---- self-curation -------------------------------------------------------
     def decay(self, gamma: float = 0.8) -> None:
-        """Age every route's reuse: run_count *= gamma. Reinforced routes hold; unused ones fade."""
+        """Let every route's use count for a little less."""
         for s in self.sops:
             s.run_count = int(s.run_count * gamma)
 
     def prune(self, min_score: float = 0.5) -> list[SOP]:
-        """Drop routes whose promotion score has decayed below `min_score`. Returns the pruned ones."""
+        """Drop the routes whose score has fallen below `min_score`, and return them."""
         keep, dropped = [], []
         for s in self.sops:
             (keep if self.score(s) >= min_score else dropped).append(s)
@@ -70,11 +60,11 @@ class CircuitLibrary:
         return dropped
 
     def top(self, k: int = 3) -> list[SOP]:
-        """The currently-promoted routes (highest promotion score)."""
+        """The routes with the highest score."""
         return sorted(self.sops, key=self.score, reverse=True)[:k]
 
     def conductable(self, query: str, world: World) -> "Circuit | None":
-        """The top retrieved circuit whose INPUT terminals all hold in the world (so it CAN fire)."""
+        """The best route for a search that can run in the world as it is now."""
         if not HAVE_UCO:
             raise RuntimeError("macro-actions need dogworld[circuits] (universal-chain-ontology)")
         for sop in self.retrieve(query):
@@ -84,15 +74,12 @@ class CircuitLibrary:
         return None
 
     def run_macro(self, query: str, world: World):
-        """Retrieve a conductable circuit for `query` and conduct it in one move.
-
-        Returns (circuit, LinkResult) on a fired macro, or (None, None) if nothing was conductable —
-        the caller then falls back to deriving atomic actions."""
+        """Find a route for `query` that can run now, and run it. Returns it and how it ended, or two Nones when none can."""
         c = self.conductable(query, world)
         if c is None:
             return None, None
         res = c.conduct(world)
         from .circuit import LinkStatus
         if res.status == LinkStatus.SUCCESS and c.sop is not None:
-            c.sop.run_count += 1            # REINFORCE: a route that conducts gets promoted
+            c.sop.run_count += 1            # one that runs to its end is ranked higher
         return c, res

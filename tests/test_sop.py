@@ -1,7 +1,7 @@
 import sys, pathlib, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from dogworld import World
+from dogworld.world import World
 from dogworld.sop import FlowStep, extrude, replay, SOPStore
 
 FLOW = [

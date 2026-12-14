@@ -1,161 +1,156 @@
+<p align="center"><img src="https://raw.githubusercontent.com/sancovp/dogworld/HEAD/assets/banner.svg" alt="Dogworld" width="100%"></p>
+
 # Dogworld
 
-**An abductive, soft-RNG, belief-gated agent-world engine.**
+![Licence](https://img.shields.io/github/license/sancovp/dogworld) ![Version](https://img.shields.io/pypi/v/dogworld) ![Stars](https://img.shields.io/github/stars/sancovp/dogworld?style=social) ![Last commit](https://img.shields.io/github/last-commit/sancovp/dogworld)
 
-An agent's *belief* becomes a *world-fact* only if the world **warrants** it. Acting on an
-unwarranted belief costs **WISDOM** (a calibration stat). The world is generated **backward**
-by abduction; soundness is a decidable **consistency gate**; the LLM is the **sampler/arbiter**
-over soft-RNG priors that inject as prompt-level urges.
-
-> *"WISDOM −1: You thought you heard an owl. In fact, there was not one when you looked."*
-
-Full architecture + diagrams: **[DESIGN.md](DESIGN.md)**. Why this dir exists / where it is:
-**[.claude/rules/rule-one.md](.claude/rules/rule-one.md)**.
-
----
-
-## Dogworld as a research program
-
-Dogworld is a testbed in the **SSRI** program (Sanctuary System Research Institute), whose
-central question is:
-
-> **Can a sound, external, symbolic gate make an LLM agent's beliefs and actions *valid* —
-> calibrated, grounded, productive — in ways the generator cannot achieve on its own?**
-
-**The hard core (the thesis under test).** An LLM is a pure conditional sampler: it can emit a
-token, a belief, or an action that *looks* right without the property actually holding ("P
-without P-ness" = slop). Scaling and self-critique can only *suppress* this — a sampler checking
-itself is just more sampling, so the error rate has a floor it cannot cross. **Prevention**
-requires a verifier that is *not* a sampler: a sound, decidable, symbolic **gate** (an *automated
-Challenger*). And the gate's verdicts — both the penalty and the reward — must be
-**world-conferred, never self-granted**, or they are gameable. Dogworld is the smallest world in
-which this thesis is *measured* rather than asserted.
-
-**The model (the protective belt — the specific commitments).**
-- The world is generated **backward by abduction** (a fired perception writes the fact that would
-  justify it), so it is cheap and demand-driven — and kept coherent by the gate.
-- The gate = **warrant** (membership) + **consistency** (negation / functional). Both decidable,
-  hence *sound*: a PASS is prevention-grade on that fragment, not statistical suppression.
-- **"Bad" = decoherence**: an unwarranted belief is refused and costs **WISDOM** (returned into
-  the agent's context — in-context conditioning toward calibration).
-- **"Good" = catalysis**: a warranted act that *enables further warranted acts*; **emergence** =
-  a self-sustaining set (RAF). Both computed from real closures — world-conferred.
-- **Calibration needs information**: a blind agent cannot be calibrated; an *informative percept*
-  (signal detection) yields an interior optimal policy.
-
-**What it measures (the benches, not claims).**
-- `WISDOM` — the Mode-A-belief vs Mode-B-certified gap, as a number.
-- Calibration — realized vs injected frequency; an **interior optimal threshold that matches
-  signal-detection theory**, with the channel's `d′` recovered from hit/false-alarm rates.
-- Catalysis — `cat(f)`, `fitness(agent)`, and **RAF emergence that collapses when starved of food**.
-
-**Findings so far (graded; see DESIGN.md).** The gate *prevents* (not just suppresses) the failure
-mode on its decidable fragment; calibration has an interior optimum matching SDT (**G2**); "good"
-is computable as autocatalytic-set contribution (**G5**); a blind percept is provably
-uncalibratable. The grander reading ("good = emergence = life = negentropy") is flagged **G6**
-(resonance, not a derivation) and is *not* load-bearing.
-
-**Open problems (the positive heuristic — what the program builds next).** population selection
-(`evolve`/`season`) on fitness/catalysis; an LLM as the decision policy inside the calibration
-loop; deriving an agent's *verbs* from the logic (OWL ObjectProperties → methods); and the
-**semantic half of the gate** (judging whether "hunt" *means* hunting) — the standing frontier.
-
-**Why it's part of SSRI.** Dogworld is the *world* instantiation of the program's general claim —
-**a Provider (LLM) + a sound automated Challenger (gate) yields validity the Provider alone
-cannot** — skinned as a world where validity is XP and emergence is the reward. The program
-develops the gate's deeper machinery elsewhere; this repository ships the **runnable, measurable
-core**, so the thesis can be checked, not taken on faith.
-
-## The idea in one diagram (the causation swap)
-
-```
-IRL (forward):     proximity (cause)  ──determines──▶  hearing (effect)
-DOGWORLD (reversed): hear-roll FIRES (effect) ──abduces──▶ proximity (cause)   [reified ON WARRANT]
-```
-
-You never specify the world — you specify *interaction probabilities*; a fired perception
-**writes the minimal fact that justifies it**, and the gate rejects (penalizes) any abduction
-that isn't warranted or contradicts the closed world. **WISDOM = the Mode-A-belief vs
-Mode-B-certified gap, as a number.**
-
-## Run it (stdlib only — no API calls, no external database)
+**Say who lives in a world, and spawn it.** Every agent is an LLM. The world is an OWL ontology, and everything in it comes
+to be because something that happened needed it. It runs on macOS, with a key for Claude or MiniMax.
 
 ```bash
-cd dogworld
-python3 tests/run_all.py            # 32 tests, no deps   (or: pytest tests/)
-python3 examples/owl_dog.py         # the owl/dog cascade — bark returns the WISDOM penalty
-python3 examples/calibration_bench.py  # P(hoot) -> realized freq + belief calibration
-python3 examples/catalysis_demo.py  # "good" computed — the alert chain forms a RAF (emergence)
-python3 examples/sdt_evolve.py      # calibration: interior optimal threshold matches SDT theory
+dogworld "Rex: an old farmyard dog, half deaf, forever sure he has just heard an owl" \
+         "Hilda: the farmer, tired after the harvest, fond of Rex, who only wants to finish her soup" \
+         --turns 4
 ```
 
-Example output (cascade): WISDOM 10→7, bark calibration 0.70 (warranted 7 / fired 10).
-Bench: realized hoot-freq tracks injected P(hoot); bark calibration tracks P(hoot); WISDOM
-loss falls as the world gets owl-richer.
+From that world, as it told itself:
 
-## Layout
+> **Turn 1.** Rex lifts his head and calls toward the fields, “Did you hear that?”
+>
+> **Turn 1.** Hilda calls toward the fields, “Rex, come back here, please.”
+>
+> **Turn 2.** Rex trots toward the fields, ears cocked and nose lifted, certain the owl is waiting just beyond the tall grass.
+>
+> → WISDOM -1: You thought the owl was waiting just beyond the tall grass. In fact, there was no owl waiting in the fields.
+
+Nobody wrote any fields. They are there because someone called toward them. There is no owl, because nothing had brought one.
+[Read the whole story](https://github.com/sancovp/dogworld/blob/HEAD/examples/rex-and-hilda/story.md), or
+[the one about a fisher, a baker and a hungry shepherd](https://github.com/sancovp/dogworld/blob/HEAD/examples/the-hungry-shepherd/story.md).
+
+## The problem it solves
+
+A simulation of agents usually begins with a world somebody built: its rooms, its objects, its verbs, its economy. The
+agents pick from them, so what can happen is what was put in.
+
+Here you write only who people are. What they do calls the rest into being, down to the code that makes it work, so you can
+watch what nobody planned. In one world a hungry shepherd traded all the wool away for bread, offered some again, and was told it
+was gone. The shepherd then asked the baker: “Can I earn a loaf of fresh bread by helping with the baking?” The baker, an LLM too,
+was asked, and said yes. Nobody had said a word about work.
+
+An LLM has read about work in a million books, so this is no discovery. It is a turn that no one scripted, between agents who each
+answered for themselves, and turns like it are what dogworld is for.
+
+## Install
 
 ```
-dogworld/
-  world.py      constraint store: close / warrants / consistent_with (negation + functional)
-  stats.py      WISDOM + extensible stats
-  rng.py        RngSpec — the soft prior; render_urge / roll
-  agent.py      Agent: reflects its own @action/@perception methods into a manifest
-  abduction.py  propose() — effect -> cause (the backward flow)
-  gate.py       the |= : warrant + consistency -> act-or-penalize (option B, WISDOM -1)
-  catalysis.py  the computed "good": cat(f), fitness(agent), max_raf (emergence/RAF)
-  sdt.py        signal-detection percept channel: Channel(d'), Detector(tau), optimal_threshold
-  arbiter.py    MockArbiter (default, seeded) | LLMArbiter (real MiniMax via llm.py)
-  llm.py        MiniMax transport (anthropic SDK bare endpoint) — only for LLMArbiter
-  engine.py     the tick loop + the calibration Report
-  seams/        owl22python_adapter · cave_runtime · cave_bridge · bigdog_persona (import-if-present)
-examples/  owl_dog · calibration_bench · catalysis_demo · sdt_evolve · live_owl_dog_cave
-tests/     world · gate · agent · engine · catalysis · sdt · seams · llm_and_cave · run_all.py
+pip install dogworld
 ```
 
-## "Good" is computed: catalysis & emergence
+## First use
 
-`bad` = the world refused your belief (WISDOM −1, decoherence). `good` = a warranted act that
-**catalyzes** further warranted structure. `python3 examples/catalysis_demo.py`:
-
-```
-owl_hooted@1 --enables--> near(dog,owl) --enables--> yard_checked@1
-cat(owl_hooted)=2  cat(near)=1  cat(yard_checked)=0     fitness: owl 2 > dog 1 > master 0
-RAF  FED (owl hoots): [dog.bark, master.investigate]  <- EMERGENCE
-RAF  STARVED (no owl): []                              <- collapses
-```
-
-Two world-conferred axes: **WISDOM** (calibration — false beliefs cost) and **fitness/catalysis**
-(productivity — `cat(f)`, `fitness(agent)`, `max_raf` in `catalysis.py`). Together they select for
-*calibrated AND productive* — abstain-always keeps WISDOM but earns zero fitness.
-
-## Live: a real LLM, orchestrated by cave-teams
+Give it an LLM's key, and say who lives there, each as `"Name: who they are"`, the name one word:
 
 ```bash
-MINIMAX_API_KEY=... python3 examples/live_owl_dog_cave.py   # needs anthropic SDK (+ optional CAVE_TEAMS_PATH)
+export MINIMAX_API_KEY=…          # or ANTHROPIC_API_KEY, for Claude
+dogworld "Tam: a fisher with more herring than she can eat" "Odo: a baker who is sick of fish" --turns 6
 ```
 
-A real **MiniMax** arbiter decides whether the dog barks; **cave-teams' `gate(DecisionLink,
-WarrantGate)`** orchestrates it (the LLM decision is cave's `body`, the world-warrant + WISDOM
-check is cave's `φ`). Verified:
+Give them wants that pull against each other: nothing happens in a world but what they do. The story is told as it goes, and the
+world is kept in a folder beneath `worlds/` that you can open, share, or go on with.
 
+## Its interface
+
+<details>
+<summary><b>Show its interface</b></summary>
+
+| option | what it does |
+|---|---|
+| `--turns 6` | how many turns the world lives |
+| `--folder rex/` | where it is kept; a world that has lived before goes on from there, and anyone named joins it |
+| `--most-asks 200` | how often it may ask the LLM, 500 unless you say |
+| `--door ~/letters` or `--door example.com` | one folder or website this world may reach; none unless you say |
+
+The same from Python:
+
+```python
+from dogworld import spawn
+
+folder = spawn({"Tam": "a fisher with more herring than she can eat", "Odo": "a baker who is sick of fish"}, turns=6)
+spawn({"Bren": "a shepherd with wool to spare"}, turns=3, folder=folder)     # the same world goes on, and Bren joins it
 ```
-[t1] owl HOOTS     | dog -> WOOF      | near(dog,owl) abduced & closed
-[t2] owl is silent | dog -> penalty   | WISDOM -1: You thought you heard an owl. In fact, there was not one when you looked.
-[t3-5] owl silent  | dog -> abstained | LEARNED from the t2 penalty fed back into context (in-context conditioning)
-```
 
-## Composes with (seams, reuse-not-reimplement)
+`DOGWORLD_MODEL` names another Claude or MiniMax model. For any other LLM, give `spawn` a function that takes a text and
+returns one: `ask=`.
 
-- **cave-teams** — Dogworld runs ON it: `gate(DecisionLink, WarrantGate)`. `seams/cave_runtime.py` (live-verified).
-- **MiniMax** — the live arbiter via the anthropic SDK bare endpoint. `dogworld/llm.py` + `arbiter.LLMArbiter`.
-- **the Prompt Engineering System** (`~/.claude/skills/prompt-engineering`) — the CoR persona + the
-  per-token gate (rulecatcher). `seams/bigdog_persona.py` (verified working).
-- **owl22python** — OWL2/XML → agent state (define agents from logic). `seams/owl22python_adapter.py`
+| in the folder | what it is |
+|---|---|
+| `story.md` | what happened |
+| `world.owl` | the world and its history, for any OWL tool |
+| `made.md` | the code of each kind of thing that came to be, and each try that failed |
+| `asked.jsonl` | every question and every answer |
+| `inside/`, `errors.txt` | the one folder the world itself can write in, and what it printed |
 
-## Soundness (honest grade)
+The package also keeps nine modules of 0.1.0, because other programs import them: `world`, `gate`, `stats`, `sop`, `circuit`,
+`macro`, `repair`, `catalysis` and `places`. They learn a sequence of steps from what a store of facts allowed, and run it again
+elsewhere. No world uses them, and you can leave them alone.
 
-The gate is **prevention-grade on the decidable fragment**: `warrants` = exact membership,
-`consistent_with` = declared negation + functional conflicts. It does NOT judge semantic
-correctness (whether "hunt" *means* hunting) — that's the documented frontier. Calibration is
-**measured**, never asserted.
+</details>
+
+## How it works
+
+An agent says what it does, in a sentence. The world then reasons backwards: for that to have happened, what must exist? The
+LLM writes what is missing in OWL: a new kind of thing with its fields and its code, the thing itself, and the event. It joins
+the ontology, is built into running Python, and the event happens. The next event finds it there.
+
+- **A belief is not a fact.** An act resting on something false is refused, and costs the one who was wrong a point of wisdom,
+  which everyone begins with ten of.
+- **Everyone answers for themselves.** Where an act needs someone's yes, that agent is asked, and what they say is what happens. The
+  LLM that writes the event is told so; nothing but its word holds it to that.
+- **What fails is tried again.** Code that does not read, build or run leaves the world as it was. The LLM is told what went
+  wrong and writes it again, five times at most. What still fails does not happen, and the story says so.
+- **The world can change itself.** Its own classes are stated in the same ontology as everything in it.
+
+**The box.** This code is written by an LLM and run as it comes, so it runs in a locked process: no internet, no files but its
+world's folder and the Python it runs on, no other program, none of your keys. If there is no lock, nothing runs. The lock is
+macOS's `sandbox-exec`, which works, though Apple calls it deprecated. The tests attack the box from inside. Still, treat a
+world as you would any program you did not write, above all when you open a door for it.
+
+**Where it is rough.** A world can lose track. In the shepherd's, herring that was to spoil in two turns is still fresh in the
+seventh, a loaf is traded for wool and straight back, and Tam is “she” in one line and “him” in another. In others, someone was paid
+twice, or told they were wrong when they were right. Agents act one after another, so a world
+is as slow as it is large.
+
+## What it needs
+
+Python 3.10 or later, macOS, and a key for Claude or MiniMax. Every world so far was run on MiniMax, the examples
+among them. Claude is new here: if it gives you trouble, an issue is welcome.
+
+| world | agents | turns | questions asked | time | tokens, about |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Rex and Hilda | 2 | 4 | 22 | 5 minutes | 44,000 in, 6,000 out |
+| the hungry shepherd | 3 | 7 | 73 | 13 minutes | 183,000 in, 25,000 out |
+
+What a model spends thinking comes on top of that.
+
+To run the tests, from a copy of this repository: `pip install -e ".[dev]"`, then `pytest`. They ask no LLM.
+
+## Roadmap
+
+| version | what it holds | where it stands |
+|---|---|---|
+| **0.1.0** | an engine whose agents mostly followed seeded random choices, with an LLM optional | reached |
+| **0.3.0** | made anew: every agent an LLM, the world an OWL ontology, its code written as events require it and run in a locked box | reached |
+| **0.4.0** | the box on Linux, so a world can live on a server | next |
+| **0.5.0** | agents who cannot perceive each other acting at the same time | next |
+
+## Links
+
+[Worlds that lived](https://github.com/sancovp/dogworld/tree/HEAD/examples) · [PyPI](https://pypi.org/project/dogworld/) · [Issues](https://github.com/sancovp/dogworld/issues)
+
+## Changelog
+
+Every release is recorded in [CHANGELOG.md](https://github.com/sancovp/dogworld/blob/HEAD/CHANGELOG.md).
+
+## Licence
+
+MIT License — see [LICENSE](https://github.com/sancovp/dogworld/blob/HEAD/LICENSE).

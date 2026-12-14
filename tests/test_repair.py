@@ -1,7 +1,7 @@
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from dogworld import World
+from dogworld.world import World
 from dogworld.sop import FlowStep, Step, extrude
 from dogworld.circuit import lift, HAVE_UCO
 from dogworld.repair import repair

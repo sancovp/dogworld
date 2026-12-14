@@ -1,24 +1,13 @@
-"""Dogworld — an abductive, soft-RNG, belief-gated agent-world engine.
+"""Dogworld — say who lives in a world and spawn it; everything else in it comes to be because something needed it.
 
-An agent's belief becomes a world-fact only if the world WARRANTS it; acting on an unwarranted
-belief costs WISDOM (the calibration stat). The world is generated backward by abduction;
-soundness is a decidable consistency gate; the LLM is the sampler over soft-RNG priors. See
-DESIGN.md for the full architecture.
+    from dogworld import spawn
+    spawn({"Rex": "an old dog who is sure he hears owls", "Hilda": "the farmer"}, turns=5)
+
+The world is an OWL ontology and its code is stated there. Every agent is an LLM. Every event requires what it needs to
+have happened; what the world lacks of that, an LLM writes in OWL, and it joins the world. Nothing is scripted.
 """
-from .world import World, Fact
-from .stats import Stats
-from .rng import RngSpec
-from .agent import Agent, action, perception, MethodInfo
-from .abduction import propose, Proposal
-from .gate import gate_perception, fire_action, Verdict
-from .arbiter import Arbiter, MockArbiter, LLMArbiter
-from .engine import Engine, Report
-from . import catalysis
-from . import sop
+from .box import BoxError, Doors
+from .spawning import spawn
 
-__all__ = [
-    "World", "Fact", "Stats", "RngSpec", "Agent", "action", "perception", "MethodInfo",
-    "propose", "Proposal", "gate_perception", "fire_action", "Verdict",
-    "Arbiter", "MockArbiter", "LLMArbiter", "Engine", "Report", "catalysis", "sop",
-]
-__version__ = "0.1.0"
+__all__ = ["BoxError", "Doors", "spawn"]
+__version__ = "0.3.0"

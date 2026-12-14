@@ -1,25 +1,14 @@
-"""sop — learning: crystallize a WARRANTED route into a replayable SOP (gated SOP-extrusion).
+"""A route of steps that worked, kept so that it can be followed again.
 
-The SOP-extrusion pattern: bracket an event flow (start/end), and the start-event's KV becomes the
-`input_signature` while the recorded events become the `steps`. Dogworld keeps that schema but adds
-the soundness the gate provides:
-
-  - **gated extrusion** — a step enters the SOP ONLY IF the gate WARRANTED it. The plain pattern
-    records what agents DID; dogworld records what the WORLD VALIDATED. A learned SOP is a
-    *warranted route*.
-  - **fitness-ranked** — routes carry their catalytic `fitness`, not just `run_count` (the most
-    catalytic routes are the best SOPs).
-  - **sound replay** — `replay()` re-checks each step's warrant against the (possibly changed) world;
-    a stale SOP is rejected at the first warrant that no longer holds. You can't replay a lie.
-
-Standard SOP JSON schema (domain/subdomain, input_signature, steps, tags, run_count).
-Pure stdlib — JSON dir + keyword search; no external DB.
+Only the steps that a fact warranted are kept: a route is what held in the world, not everything that was tried. Before a route
+is followed again each of its warrants is looked for, and the first that no longer holds is named. Routes are kept as JSON
+files, and found again by the words in them.
 """
 from __future__ import annotations
 
 import json
 import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 from .world import World
@@ -27,13 +16,13 @@ from .world import World
 
 @dataclass
 class FlowStep:
-    """One recorded step of a live/sim flow, with the gate's verdict on it."""
+    """One step that was taken, and whether a fact warranted it."""
     agent: str
     action: str
-    warrant: str = ""       # the fact the world had to hold (the gate's check); "" = ungated action
+    warrant: str = ""       # the fact the world had to hold; "" when it needs none
     produces: str = ""       # the fact this step closes (its output); "" = produces nothing
     place: str = ""
-    passed: bool = True      # did the gate warrant it? UNwarranted steps never enter a SOP.
+    passed: bool = True      # whether the world held its warrant
 
 
 @dataclass
@@ -42,8 +31,21 @@ class Step:
     agent: str
     action: str
     warrant: str = ""
-    produces: str = ""       # for terminal inference: output = produced facts nothing downstream consumes
+    produces: str = ""       # the fact this step gives
     place: str = ""
+
+    def needs(self, places: dict[str, str] | None = None) -> str:
+        """The fact the world must hold for this step, in its own place or where `places` puts that place."""
+        return self._there(self.warrant, places)
+
+    def gives(self, places: dict[str, str] | None = None) -> str:
+        """The fact this step closes, in its own place or where `places` puts that place."""
+        return self._there(self.produces, places)
+
+    def _there(self, fact: str, places: dict[str, str] | None) -> str:
+        places = places or {}
+        stated = fact.replace("{place}", self.place)
+        return re.sub(r"\w+", lambda word: places.get(word.group(), word.group()), stated) if places else stated
 
 
 @dataclass
@@ -71,7 +73,7 @@ def _slug(name: str) -> str:
 def extrude(name: str, domain: str, flow: list[FlowStep], *, subdomain: str = "",
             input_signature: dict | None = None, tags: tuple[str, ...] = (),
             fitness: int = 0, created_at: str = "") -> SOP:
-    """Crystallize a flow into a SOP — keeping ONLY the warranted steps (the gated extrusion)."""
+    """Make a route of the warranted steps of what was done."""
     warranted = [s for s in flow if s.passed]
     steps = [Step(i + 1, s.agent, s.action, s.warrant, s.produces, s.place) for i, s in enumerate(warranted)]
     return SOP(slug=_slug(name), name=name, domain=domain, subdomain=subdomain,
@@ -82,28 +84,29 @@ def extrude(name: str, domain: str, flow: list[FlowStep], *, subdomain: str = ""
 @dataclass
 class Replay:
     ok: bool
-    stale_at: int | None = None     # the step order where a warrant no longer holds
+    stale_at: int | None = None     # the first step whose warrant does not hold
     reason: str = ""
 
 
-def replay(sop: SOP, world: World, *, place_of: dict[str, str] | None = None) -> Replay:
-    """Re-validate the SOP against the current world: every step's warrant must still hold.
+def replay(sop: SOP, world: World, *, place_of: dict[str, str] | None = None,
+           places: dict[str, str] | None = None) -> Replay:
+    """Look for each step's warrant in the world as it is now, and name the first that does not hold.
 
-    `place_of` lets a warrant template reference `{place}` for the executing agent. A warrant that
-    no longer holds = the world changed = the SOP is STALE there. This is the gate re-checking a
-    learned route — you cannot replay a route whose warrants the world no longer grants."""
+    `place_of` fills `{place}` in a warrant with where whoever follows the route is, and `places` carries the route from the places
+    it was learned in to others.
+    """
     place_of = place_of or {}
     for st in sop.steps:
         if not st.warrant:
-            continue   # ungated action (e.g. a move) — nothing to revalidate
-        fact = st.warrant.format(place=st.place or place_of.get(st.agent, ""))
+            continue   # it needs no warrant
+        fact = replace(st, place=st.place or place_of.get(st.agent, "")).needs(places)
         if not world.warrants(fact):
             return Replay(ok=False, stale_at=st.order, reason=f"warrant no longer holds: {fact}")
     return Replay(ok=True)
 
 
 class SOPStore:
-    """A directory of extruded SOPs (sops/{domain}/{slug}.json) with keyword search (the standard layout)."""
+    """A folder of routes, one JSON file each, found again by the words in them."""
 
     def __init__(self, root: str | Path) -> None:
         self.root = Path(root)
@@ -124,7 +127,7 @@ class SOPStore:
         return out
 
     def search(self, query: str) -> list[SOP]:
-        """BM25-lite: rank SOPs by keyword hits across name/domain/tags/step actions, then fitness."""
+        """The routes that hold the most of the words asked for, the most useful first."""
         terms = [t for t in re.split(r"\W+", query.lower()) if t]
         scored = []
         for sop in self.load_all():
@@ -139,15 +142,13 @@ class SOPStore:
 
 @dataclass
 class FlowRecorder:
-    """Auto-bracketing — no manual sop_start/sop_end. Record steps as the agent acts; on a SUCCESS
-    the warranted prefix auto-extrudes into a SOP and the buffer resets. The START of a flow is the
-    previous reset; the END is auto-detected by the success of the run."""
+    """Takes down steps as they happen. When one succeeds, the warranted steps since the last success become a route."""
     buffer: list[FlowStep] = field(default_factory=list)
     learned: list[SOP] = field(default_factory=list)
 
     def observe(self, step: FlowStep, *, success: bool = False, name: str = "", domain: str = "",
                 **extrude_kw) -> "SOP | None":
-        """Record `step`. If `success`, extrude the buffered warranted route as a SOP and reset."""
+        """Take down a step. When it succeeds, make a route of the warranted steps so far and begin again."""
         self.buffer.append(step)
         if not success:
             return None
@@ -160,10 +161,7 @@ class FlowRecorder:
 
 
 def promote_to_skill(sop: SOP, skills_dir) -> Path:
-    """Promote a learned SOP into a SKILL.md node so skilltree's FTS5/BM25 RAG can index + retrieve
-    it (`pip install agent-skilltree`; then `skilltree search <skills_dir> "<query>"`). This is the
-    bridge from the SOP store (procedures) to the skilltree (the navigable, searchable skill corpus):
-    a hot warranted route becomes a reusable skill."""
+    """Write a route as a `SKILL.md`, the form in which coding agents are given skills."""
     d = Path(skills_dir) / sop.slug
     d.mkdir(parents=True, exist_ok=True)
     steps = "\n".join(f"{s.order}. {s.agent}: {s.action}" + (f"  (warrant: {s.warrant})" if s.warrant else "")

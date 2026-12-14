@@ -1,13 +1,17 @@
-import sys, pathlib
+import pathlib, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from dogworld.places import PlaceWorld
 
-WORLD = pathlib.Path(__file__).resolve().parents[1] / "examples" / "world"
+PLACES = {"forest": "# a dark wood\naffords: bark, sniff\nexits: yard\n", "yard": "# the farmyard\naffords: rest\nexits: forest\n"}
 
 
 def _pw():
-    pw = PlaceWorld(WORLD)
+    with tempfile.TemporaryDirectory() as folder:
+        for name, chart in PLACES.items():
+            (pathlib.Path(folder) / name).mkdir()
+            (pathlib.Path(folder) / name / "place.md").write_text(chart)
+        pw = PlaceWorld(folder)
     pw.spawn("owl", "forest")
     pw.spawn("dog", "yard")
     return pw

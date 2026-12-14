@@ -1,8 +1,6 @@
-"""Stats — the in-world consequence currency. WISDOM is the flagship.
+"""Wisdom, and any other count kept of someone, with the reason for each change.
 
-WISDOM = the calibration stat: the measured gap between belief (Mode A) and the certified
-world (Mode B). Acting on an uncertified belief costs WISDOM. The gate writes here; the
-penalty string is returned to the agent's context. Stats are extensible (HEALTH, etc.).
+Acting on something false costs wisdom. What is said of it, `WISDOM -1`, is for whoever was wrong.
 """
 from __future__ import annotations
 

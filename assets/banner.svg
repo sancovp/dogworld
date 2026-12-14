@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Dogworld: an old dog at dusk, looking at a hedgerow where there is no owl">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141b3c"/><stop offset=".55" stop-color="#3b3766"/><stop offset=".82" stop-color="#a8607a"/><stop offset="1" stop-color="#f0a36b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+    <mask id="moon"><rect width="1280" height="360" fill="#fff"/><circle cx="1171" cy="76" r="29" fill="#000"/></mask>
+  </defs>
+  <rect width="1280" height="360" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".85"><circle cx="90" cy="52" r="1.6"/><circle cx="214" cy="28" r="1.2"/><circle cx="342" cy="74" r="1.4"/><circle cx="486" cy="34" r="1.1"/><circle cx="604" cy="60" r="1.7"/><circle cx="742" cy="26" r="1.2"/><circle cx="858" cy="70" r="1.3"/><circle cx="962" cy="36" r="1.6"/><circle cx="1246" cy="40" r="1.2"/><circle cx="1150" cy="24" r="1.4"/></g>
+  <circle cx="1184" cy="84" r="32" fill="#fdf3dc" mask="url(#moon)"/>
+  <path d="M0 268 Q180 232 380 262 T760 254 T1280 246 V360 H0Z" fill="#33284a"/>
+  <g fill="#241c36">
+    <path d="M1010 150 l74 -44 74 44 v150 h-148z"/><rect x="1128" y="104" width="16" height="46"/>
+  </g>
+  <circle cx="1062" cy="206" r="62" fill="url(#glow)"/><rect x="1044" y="184" width="36" height="38" fill="#ffd98a"/><path d="M1062 184v38M1044 203h36" stroke="#241c36" stroke-width="3"/>
+  <path d="M0 300 Q320 272 640 296 T1280 286 V360 H0Z" fill="#1a1428"/>
+  <g fill="#1a1428">
+    <circle cx="560" cy="262" r="30"/><circle cx="596" cy="248" r="36"/><circle cx="640" cy="256" r="34"/><circle cx="684" cy="244" r="38"/><circle cx="728" cy="256" r="32"/><circle cx="762" cy="266" r="26"/><rect x="536" y="260" width="250" height="44"/>
+  </g>
+  <g fill="#0e0a18">
+    <path d="M868 318 C866 286 872 262 886 246 C894 236 900 226 900 214 C892 212 880 212 870 208 C864 205 864 199 870 196 L888 190 C894 180 904 174 916 174 C920 166 926 160 932 160 C932 170 932 178 936 186 C944 196 944 210 942 222 C954 240 964 262 966 284 C974 290 984 288 990 278 C996 270 1004 274 1002 282 C998 298 982 306 968 304 L970 318 H938 C938 310 934 304 926 302 L912 318Z"/>
+  </g>
+  <circle cx="900" cy="193" r="2.6" fill="#f0c98a"/>
+  <text x="72" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="700" fill="#fff7e8">Dogworld</text>
+  <text x="76" y="196" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#f6e3cf">Say who lives in a world, and spawn it.</text>
+</svg>
